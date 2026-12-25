@@ -74,6 +74,14 @@ const DB_KEY = 'rentshield-users-db';
 const FORM_ENDPOINT = '';
 const SUPABASE_URL = 'https://ebuctspeojwdipyzeyfi.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_fnr_K7Qsi2PP2YYf-Wa-ng_njSWVHgp';
+const supabaseInsert = (table, row) => {
+  if (SUPABASE_URL === 'PASTE_PROJECT_URL') return;
+  fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
+    body: JSON.stringify(row)
+  }).catch(() => {});
+};
 const getUser = () => { try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; } };
 const getUsersDb = () => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } };
 const saveUser = (user) => {
@@ -81,13 +89,7 @@ const saveUser = (user) => {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
   const db = getUsersDb(); db.push(record); localStorage.setItem(DB_KEY, JSON.stringify(db));
   if (FORM_ENDPOINT) { try { fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(record) }); } catch {} }
-  if (SUPABASE_URL !== 'PASTE_PROJECT_URL') {
-    fetch(`${SUPABASE_URL}/rest/v1/sign_ins`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ name: user.name, phone: user.phone, college: user.college || null })
-    }).catch(() => {});
-  }
+  supabaseInsert('sign_ins', { name: user.name, phone: user.phone, college: user.college || null });
 };
 const clearUser = () => { localStorage.removeItem(USER_KEY); };
 const initials = (name='') => name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase() || 'U';
@@ -100,6 +102,7 @@ const defaultState = {
   activeRental: { propertyId: 'rs-102', visitVerified: false, escrowReleased: false },
   disputes: [{ id: 'DSP-1092', propertyId: 'rs-102', issue: 'Deposit not reflected', status: 'Under review', created: '05 Dec 2026' }],
   reports: [],
+  reviews: [],
   homeFilter: 'all',
   listings: { query: '', budget: 'any', gender: 'any', sort: 'recommended', chip: 'all' },
   journeyStep: 0,
@@ -116,7 +119,8 @@ function loadState() {
       ...stored,
       activeRental: { ...defaultState.activeRental, ...(stored.activeRental || {}) },
       listings: { ...defaultState.listings, ...(stored.listings || {}) },
-      bookings: Array.isArray(stored.bookings) && stored.bookings.length ? stored.bookings : clone(defaultState.bookings)
+      bookings: Array.isArray(stored.bookings) && stored.bookings.length ? stored.bookings : clone(defaultState.bookings),
+      reviews: Array.isArray(stored.reviews) ? stored.reviews : []
     };
   } catch {
     return clone(defaultState);
@@ -126,6 +130,9 @@ function loadState() {
 let state = loadState();
 const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
 const getProperty = (id) => properties.find((property) => property.id === id) || properties[0];
+const hasVerifiedStay = (propertyId) => (state.activeRental.propertyId === propertyId && state.activeRental.visitVerified) || state.bookings.some(b => b.propertyId === propertyId && b.status === 'Verified');
+const userReviewed = (propertyId) => { const u = getUser(); return !!u && state.reviews.some(r => r.propertyId === propertyId && r.phone === u.phone); };
+const propertyReviews = (propertyId) => state.reviews.filter(r => r.propertyId === propertyId);
 const currentRoute = () => (location.hash.replace(/^#/, '').split('?')[0] || 'home');
 
 function formatDate(dateString) {
@@ -694,6 +701,32 @@ function closeModal() {
   document.body.classList.remove('modal-open');
 }
 
+
+function stars(n){ return '<span style="color:#f2a93b;letter-spacing:1px">' + '?'.repeat(n) + '<span style="color:#d7dbe3">' + '?'.repeat(5-n) + '</span></span>'; }
+function reviewsBlock(propertyId){
+  const list = propertyReviews(propertyId);
+  const can = hasVerifiedStay(propertyId) && !userReviewed(propertyId);
+  const items = list.length ? list.map(r => `
+    <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:4px">
+        <strong style="font-size:13px">${esc(r.name||'Guest')}</strong>
+        <span style="font-size:11px;color:var(--muted)">${esc(r.date||'')}</span>
+      </div>
+      <div style="margin-bottom:6px">${stars(Number(r.rating)||5)} <span style="font-size:11px;color:#3a9d6a;font-weight:700;margin-left:6px">? Verified stay</span></div>
+      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">${esc(r.text||'')}</p>
+    </div>`).join('') : '<p style="color:var(--muted);font-size:13px;margin:0">No verified-stay reviews yet.</p>';
+  const form = can ? `
+    <form data-form="review" data-id="${propertyId}" style="margin-top:14px;display:grid;gap:10px">
+      <div class="form-field"><label for="reviewRating">Your rating</label>
+        <select id="reviewRating" name="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Poor</option><option value="1">1 - Bad</option></select>
+      </div>
+      <div class="form-field"><label for="reviewText">Your review</label>
+        <textarea id="reviewText" name="text" placeholder="How was your verified stay/visit?" required style="min-height:80px"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Post verified review ${icon('arrow')}</button>
+    </form>` : (hasVerifiedStay(propertyId) ? '<p style="color:#3a9d6a;font-size:12px;margin-top:12px;font-weight:700">You already reviewed this stay.</p>' : '<p style="color:var(--muted);font-size:12px;margin-top:12px">Only guests with a verified visit can review. Book and verify your visit to leave a review.</p>');
+  return `<div class="modal-section"><h3>Verified-stay reviews (${list.length})</h3>${items}${form}</div>`;
+}
 function openProperty(id) {
   const property = getProperty(id);
   const saved = state.saved.includes(id);
@@ -712,6 +745,7 @@ function openProperty(id) {
         <div>${icon('check-circle')} <span><strong>Token flow:</strong> ₹500 PA hold (₹0 pre-visit debit)</span></div>
         <div>${icon('check-circle')} <span><strong>Arrival rule:</strong> Door QR + 15m proximity gate</span></div>
       </div></div>
+      ${reviewsBlock(property.id)}
       <div class="modal-footer"><div><strong>${property.available}</strong><small>Demo visit token: ₹500 · controlled hold</small></div><div style="display:flex;gap:8px"><button class="btn btn-light" data-action="save" data-id="${property.id}">${icon('heart')} ${saved ? 'Saved' : 'Save'}</button><button class="btn btn-primary" data-action="book-visit" data-id="${property.id}">Book a visit ${icon('arrow')}</button></div></div>
     </div>`);
 }
@@ -912,10 +946,12 @@ document.addEventListener('submit', (event) => {
   }
   if (type === 'booking') {
     const propertyId = form.dataset.id;
+    const u = getUser() || {};
     const booking = { id: `VIS-${Math.floor(3000 + Math.random() * 6000)}`, propertyId, date: String(data.get('date')), time: String(data.get('time')), status: 'Visit scheduled', proximity: null };
     state.bookings.push(booking);
     state.activeRental = { propertyId, visitVerified: false, escrowReleased: false };
     persist();
+    supabaseInsert('bookings', { booking_id: booking.id, property_id: propertyId, property_name: getProperty(propertyId).name, visit_date: booking.date, visit_time: booking.time, status: booking.status, user_name: u.name || null, user_phone: u.phone || null });
     openBookingSuccess(booking);
   }
   if (type === 'landlord') {
@@ -923,13 +959,32 @@ document.addEventListener('submit', (event) => {
     toast('Demo property profile created. No data was sent.');
   }
   if (type === 'report') {
-    state.reports.push({ propertyId: String(data.get('property')), issue: String(data.get('issue')), details: String(data.get('details')), created: new Date().toISOString() });
-    persist(); closeModal(); toast('Demo report saved in this browser.');
+    const u = getUser() || {};
+    const report = { propertyId: String(data.get('property')), issue: String(data.get('issue')), details: String(data.get('details')), created: new Date().toISOString() };
+    state.reports.push(report);
+    persist();
+    supabaseInsert('reports', { property_id: report.propertyId, property_name: getProperty(report.propertyId).name, issue: report.issue, details: report.details, report_type: 'report', status: 'Submitted', user_name: u.name || null, user_phone: u.phone || null });
+    closeModal(); toast('Report submitted.');
   }
   if (type === 'dispute') {
-    const dispute = { id: `DSP-${Math.floor(1200 + Math.random() * 7000)}`, propertyId: String(data.get('property')), issue: String(data.get('issue')), details: String(data.get('details')), status: 'Under review', created: '08 Dec 2026' };
+    const u = getUser() || {};
+    const dispute = { id: `DSP-${Math.floor(1200 + Math.random() * 7000)}`, propertyId: String(data.get('property')), issue: String(data.get('issue')), details: String(data.get('details')), status: 'Under review', created: new Date().toISOString().slice(0,10) };
     state.disputes.unshift(dispute);
-    persist(); closeModal(); state.dashTab = 'disputes'; renderRoute(); toast('Demo dispute case created.');
+    persist();
+    supabaseInsert('reports', { property_id: dispute.propertyId, property_name: getProperty(dispute.propertyId).name, issue: dispute.issue, details: dispute.details, report_type: 'dispute', status: dispute.status, case_id: dispute.id, user_name: u.name || null, user_phone: u.phone || null });
+    closeModal(); state.dashTab = 'disputes'; renderRoute(); toast('Dispute case created.');
+  }
+  if (type === 'review') {
+    const propertyId = form.dataset.id;
+    const u = getUser() || {};
+    if (!hasVerifiedStay(propertyId)) { toast('Only verified-stay guests can review.'); return; }
+    if (userReviewed(propertyId)) { toast('You already reviewed this stay.'); return; }
+    const review = { propertyId, name: u.name || 'Guest', phone: u.phone || '', rating: Math.min(5, Math.max(1, Number(data.get('rating') || 5))), text: String(data.get('text') || '').trim(), date: new Date().toISOString().slice(0,10), verified: true };
+    if (!review.text) { toast('Write a short review.'); return; }
+    state.reviews.push(review);
+    persist();
+    supabaseInsert('reviews', { property_id: propertyId, property_name: getProperty(propertyId).name, reviewer_name: review.name, reviewer_phone: review.phone, rating: review.rating, review_text: review.text, verified_stay: true });
+    closeModal(); openProperty(propertyId); toast('Verified review posted.');
   }
 });
 
