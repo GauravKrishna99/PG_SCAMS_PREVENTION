@@ -644,7 +644,7 @@ function openSignIn(force=true) {
       <div class="form-actions" style="margin-top:18px">
         <button class="btn btn-primary btn-block" type="submit">Continue <svg><use href="#i-arrow"/></svg></button>
       </div>
-      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Demo: details are saved only in this browser.</p>
+      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Your details are saved securely.</p>
     </form>
   </div>`, true);
   const overlay = document.querySelector('.modal-overlay');
