@@ -71,7 +71,9 @@ const SAMPLE_SCAM_SMS = 'Dear Customer, Rs.3500.00 debited from A/c XX4821 on 06
 const STORAGE_KEY = 'rentshield-demo-v1';
 const USER_KEY = 'rentshield-user';
 const DB_KEY = 'rentshield-users-db';
-const FORM_ENDPOINT = ''; // optional: paste a Web3Forms/Formspark endpoint URL to collect sign-ins
+const FORM_ENDPOINT = '';
+const SUPABASE_URL = 'https://ebuctspeojwdipyzeyfi.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_fnr_K7Qsi2PP2YYf-Wa-ng_njSWVHgp';
 const getUser = () => { try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; } };
 const getUsersDb = () => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } };
 const saveUser = (user) => {
@@ -79,6 +81,13 @@ const saveUser = (user) => {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
   const db = getUsersDb(); db.push(record); localStorage.setItem(DB_KEY, JSON.stringify(db));
   if (FORM_ENDPOINT) { try { fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(record) }); } catch {} }
+  if (SUPABASE_URL !== 'PASTE_PROJECT_URL') {
+    fetch(`${SUPABASE_URL}/rest/v1/sign_ins`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ name: user.name, phone: user.phone, college: user.college || null })
+    }).catch(() => {});
+  }
 };
 const clearUser = () => { localStorage.removeItem(USER_KEY); };
 const initials = (name='') => name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase() || 'U';
