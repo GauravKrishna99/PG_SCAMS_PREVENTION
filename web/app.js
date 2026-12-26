@@ -584,7 +584,7 @@ function dashboardOverview() {
       <article class="panel"><div class="panel-heading"><h2>Recent activity</h2></div><div class="activity-list">
         <div class="activity-item"><span class="activity-dot">${icon('check')}</span><div><strong>Listing Shield screened</strong><small>${property.pHashCheck} · Risk ${property.risk}/100</small></div></div>
         <div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking?.id || 'VIS-2048'})</strong><small>${formatDate(booking?.date || '2026-12-12')} · ${booking?.time || '11:00 AM'}</small></div></div>
-        <div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m proximity)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
+        <div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m away)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
       </div></article>
     </div>`;
 }
@@ -593,7 +593,10 @@ function visitCard(booking = activeBooking()) {
   const dateParts = (booking?.date || '2026-12-12').split('-');
   const day = dateParts[2];
   const month = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(dateParts[1]) - 1];
-  return `<div class="visit-card"><div class="visit-date"><div class="date-tile"><small>${month}</small><strong>${day}</strong></div><div><h3>${activeProperty().name}</h3><p>${booking?.time || '11:00 AM'} · ${activeProperty().nearby}</p></div></div>${state.activeRental.visitVerified ? `<button class="btn btn-success btn-sm" data-action="view-qr">${icon('qr')} View verified gate pass</button>` : `<button class="btn btn-primary btn-sm" data-action="verify-visit">${icon('qr')} Complete demo visit</button>`}</div>`;
+  const next = state.activeRental.visitVerified
+    ? `<div style="text-align:right"><span class="status-pill" style="margin-bottom:8px;display:inline-flex">Door QR verified ? 11.4m</span><div><button class="btn btn-primary btn-sm" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div></div>`
+    : `<button class="btn btn-outline-light btn-sm" data-action="view-qr">View QR pass</button>`;
+  return `<div class="visit-card"><div class="visit-date"><div class="date-tile"><small>${month}</small><strong>${day}</strong></div><div><h3>${activeProperty().name}</h3><p>${booking?.time || '11:00 AM'} ? ${activeProperty().nearby}</p><p style="margin-top:8px;font-size:12px;color:${state.activeRental.visitVerified ? '#b8f0cf' : 'rgba(255,255,255,.72)'};line-height:1.55">${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'Scan the door QR at the property to unlock your Rs 500 visit token outcome.'}</p></div></div>${next}</div>`;
 }
 
 function paymentTimeline() {
@@ -623,7 +626,7 @@ function dashboardVisits() {
 }
 
 function qrPanelContent() {
-  return `${state.activeRental.visitVerified ? '<span class="status-pill">Visit verified · 11.4m</span>' : '<span class="status-pill violet">Demo QR preview</span>'}<div class="qr-frame">${qrSvg(activeProperty().id)}</div><h3>Property gate pass</h3><p>${state.activeRental.visitVerified ? 'Door QR, 11.4m proximity, and timestamp have been logged in this demo.' : 'Scan only when physically within 15m of the listed door. This preview simulates the proximity + QR check.'}</p><button class="btn btn-light btn-sm" data-action="download-pass">${icon('download')} Download demo pass</button>`;
+  return `${state.activeRental.visitVerified ? '<span class="status-pill">Door QR verified ? 11.4m</span>' : '<span class="status-pill violet">Demo QR preview</span>'}<div class="qr-frame">${qrSvg(activeProperty().id)}</div><h3>Property gate pass</h3><p>${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'In the live app, scanning this at the property door within 15 metres confirms a real visit.'}</p>${state.activeRental.visitVerified ? '<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon("arrow")}</button></div>' : '<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="verify-visit">Simulate door scan</button></div>'}`;
 }
 
 function dashboardPayments() {
@@ -852,8 +855,7 @@ function openBookingSuccess(booking) {
 }
 
 function openQR() {
-  const property = activeProperty();
-  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body qr-panel" style="padding:32px"><span class="status-pill ${state.activeRental.visitVerified ? '' : 'violet'}">${state.activeRental.visitVerified ? 'Verified · 11.4m proximity' : 'Demo gate pass'}</span><div class="qr-frame" style="width:210px;height:210px;margin-top:14px">${qrSvg(property.id)}</div><h3>${property.name}</h3><p>Booking ${activeBooking()?.id || 'VIS-2048'}<br />${property.location}<br />${state.activeRental.visitVerified ? '15m proximity + Door QR logged in this demo' : 'Scan at the property to simulate the 15-metre door check'}</p><button class="btn btn-primary" data-action="${state.activeRental.visitVerified ? 'download-pass' : 'verify-visit'}">${icon(state.activeRental.visitVerified ? 'download' : 'qr')} ${state.activeRental.visitVerified ? 'Download demo pass' : 'Simulate QR verification'}</button></div>`, true);
+  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body qr-panel" style="padding:32px">${qrPanelContent()}</div>`, true);
 }
 
 function qrSvg(seed) {
@@ -961,7 +963,7 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'journey-step') { state.journeyStep = Number(actionEl.dataset.step); updateJourney(); }
   if (action === 'journey-next') { state.journeyStep = (state.journeyStep + 1) % journey.length; updateJourney(); }
-  if (action === 'dash-tab') { if (!getUser()) { openSignIn(false); return; } state.dashTab = actionEl.dataset.tab; renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (action === 'dash-tab') { if (!getUser()) { openSignIn(false); return; } state.dashTab = actionEl.dataset.tab; closeModal(); renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (action === 'select-booking') {
     state.activeRental = { propertyId: actionEl.dataset.id, visitVerified: false, escrowReleased: false };
     persist();
