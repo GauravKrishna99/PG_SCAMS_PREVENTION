@@ -433,7 +433,7 @@ function build1930Packet(smsText) {
   return [
     'MHA 1930 / CFCFRMS GOLDEN-HOUR EVIDENCE PACKET (DEMO)',
     '----------------------------------------------------',
-    `Complainant: Aarav Sharma (Student · Delhi NCR)`,
+    `Complainant: ${esc((getUser()||{}).name||'Student')} (${esc((getUser()||{}).phone||'N/A')}${(getUser()||{}).college ? ', ' + esc((getUser()||{}).college) : ''})`,
     `Listing Referenced: ${property.name} (${property.id})`,
     `12-Digit UTR / Ref: ${parsed.utr}`,
     `Transaction Amount: ${parsed.amount}`,
@@ -459,7 +459,7 @@ function renderDashboard() {
   return `
     <section class="dashboard-shell">
       <aside class="dash-sidebar">
-        <div class="dash-user"><button class="avatar" data-action="open-profile">AS</button><div><strong>Aarav Sharma</strong><span>Student · Delhi NCR</span></div></div>
+        <div class="dash-user"><button class="avatar" data-action="open-profile">${esc(initials((getUser()||{}).name||'U'))}</button><div><strong>${esc((getUser()||{}).name||'Guest')}</strong><span>${esc((getUser()||{}).college||'Student')}</span></div></div>
         <nav class="dash-nav">${tabs.map(([key, iconName, label]) => `<button class="${state.dashTab === key ? 'active' : ''}" data-action="dash-tab" data-tab="${key}">${icon(iconName)} ${label}${key === 'disputes' && state.disputes.length ? `<span class="badge-count">${state.disputes.length}</span>` : ''}</button>`).join('')}</nav>
         <div class="demo-note"><strong>Demo workspace</strong><br />Actions update this browser only. No real payments or 1930 submissions are made.</div>
       </aside>
@@ -895,7 +895,7 @@ document.addEventListener('click', (event) => {
   if (action === 'report-listing') openReport();
   if (action === 'new-dispute') openDispute();
   if (action === 'open-profile') openProfile();
-  if (action === 'reset-demo') openResetConfirm();
+  if (action === 'reset-demo') { state = clone(defaultState); persist(); closeModal(); renderRoute(); toast('Demo data reset.'); }
   if (action === 'confirm-reset') { state = clone(defaultState); persist(); closeModal(); renderRoute(); toast('Demo data reset.'); }
   if (action === 'load-sample-sms') {
     state.recoverySms = SAMPLE_SCAM_SMS;
