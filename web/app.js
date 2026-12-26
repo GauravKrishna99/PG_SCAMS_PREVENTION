@@ -453,12 +453,12 @@ function analyzeScamMessage(text = '') {
     const m = re.exec(t);
     if (!m) return false;
     const before = t.slice(Math.max(0, m.index - 30), m.index);
-    return !/\b(no|not|never|don't|dont|do not|without|avoid|skip)\b/.test(before);
+    return !/\b(no|not|never|don't|dont|do not|without|avoid|skip)\s+([\w']+\s+){0,2}$/.test(before);
   };
   const has = (re) => re.test(t);
   if (neg(/\b(token|advance|booking amount|deposit first|pay first|lock (the )?room|pay now|send money|send\s*rs\.?\s*\d+|send\s*\d+|book now|security deposit|deposit)\b/i)) add(25, 'Advance token/payment demand');
   if (has(/\b(urgent|hurry|today only|last (bed|room)|others waiting|will be gone|few left|limited|jaldi|turant|abhi|fast)\b/i)) add(20, 'Artificial urgency / pressure');
-  if (has(/\b(no visit|without visit|visit after|after payment|do not visit|don't visit|no need to visit|out of station|direct booking|courier (the )?keys|keys will be|i will courier|army|military|posted outside)\b/i)) add(25, 'Asks to pay/book without a physical visit');
+  if (has(/\b(no visit|without visit|visit after|after payment|do not visit|don't visit|no need to visit|out of station|direct booking|courier (the )?keys|keys will be|i will courier|(i am|i'm|im) (in|from|with) (the )?(army|military)|posted outside)\b/i)) add(25, 'Asks to pay/book without a physical visit');
   if (has(/\b(gpay|google pay|phonepe|paytm|upi|qr code|send screenshot|bhejo|paise bhejo|paisa)\b/i)) add(15, 'Off-platform / direct UPI/payment request');
   if (has(/\b(all inclusive|free food|ac \+ wifi|50% off|half price|no brokerage|zero deposit|too cheap|very cheap|below market)\b/i)) add(15, 'Too-good-to-be-true pricing/perks claim');
   if (neg(/\b(otp|aadhaar photo|aadhar photo|card number|cvv|pin)\b/i)) add(15, 'Sensitive info/OTP requested');
