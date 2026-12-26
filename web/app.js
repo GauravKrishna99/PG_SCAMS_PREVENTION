@@ -419,10 +419,10 @@ function renderSafety() {
       <div class="detail-grid scam-check-grid">
         <article class="detail-card" style="padding:20px">
           <label for="scamMessage" style="display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Message text</label>
-          <textarea id="scamMessage" rows="7" placeholder="Paste message here... e.g. Pay ?2000 token now, 5 other students waiting, no visit needed" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:13px;line-height:1.6;resize:vertical;background:#fff"></textarea>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-            <button class="btn btn-primary btn-sm" data-action="check-scam-message">Check risk ${icon('arrow')}</button>
-            <button class="btn btn-light btn-sm" data-action="fill-scam-sample">Use sample</button>
+          <textarea id="scamMessage" rows="7" placeholder="Paste message here... e.g. Pay Rs 2000 token now, 5 other students waiting, no visit needed" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:13px;line-height:1.6;resize:vertical;background:#fff"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
+            <button class="btn btn-primary btn-sm" data-action="check-scam-message" style="white-space:nowrap">Check risk ${icon('arrow')}</button>
+            <button class="btn btn-light btn-sm" data-action="fill-scam-sample" style="white-space:nowrap">Use sample</button>
           </div>
         </article>
         <article class="detail-card" id="scamResult" style="padding:20px;min-height:220px">
