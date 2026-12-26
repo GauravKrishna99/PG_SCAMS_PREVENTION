@@ -142,6 +142,13 @@ const getProperty = (id) => properties.find((property) => property.id === id) ||
 const hasVerifiedStay = (propertyId) => state.bookings.some(b => b.propertyId === propertyId && b.movedIn === true);
 const userReviewed = (propertyId) => { const u = getUser(); return !!u && state.reviews.some(r => r.propertyId === propertyId && r.phone === u.phone); };
 const propertyReviews = (propertyId) => state.reviews.filter(r => r.propertyId === propertyId);
+
+const ratingLabel = (id) => {
+  const list = propertyReviews(id);
+  if (!list.length) return '<span>No reviews yet</span>';
+  const avg = list.reduce((sum, r) => sum + r.rating, 0) / list.length;
+  return `<strong>${avg.toFixed(1)}</strong> <span>(${list.length} ${list.length === 1 ? 'review' : 'reviews'})</span>`;
+};
 const currentRoute = () => (location.hash.replace(/^#/, '').split('?')[0] || 'home');
 
 function formatDate(dateString) {
@@ -173,7 +180,7 @@ function propertyCard(property) {
       <div class="property-body">
         <div class="property-location">${icon('pin')} ${property.location} · ${property.nearby}</div>
         <h3>${property.name}</h3>
-        <div class="property-rating">${icon('star')} <strong>${property.rating}</strong> <span>(${property.reviews} reviews)</span><span>·</span><span>Risk ${property.risk}/100</span></div>
+        <div class="property-rating">${icon('star')} ${ratingLabel(property.id)}<span>·</span><span>Risk ${property.risk}/100</span></div>
         <div class="signal-row">
           <span class="signal-tag ${property.municipalRegistered ? 'mcd' : 'informal'}">${property.municipalStatus}</span>
           <span class="signal-tag">${rentDeltaLabel(property)}</span>
@@ -200,7 +207,7 @@ function renderHome() {
             <a class="btn btn-ghost" href="#how">${icon('shield')} See how protection works</a>
           </div>
           <div class="hero-proof">
-            <div class="avatar-stack"><span>AS</span><span>PK</span><span>RM</span><span>+2k</span></div>
+            <div class="avatar-stack"><span>AS</span><span>PK</span><span>RM</span></div>
             <p><strong>Built for students & parents</strong><br />One platform. Proof at every step.</p>
           </div>
         </div>
