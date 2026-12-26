@@ -1195,7 +1195,7 @@ svg {
   background: linear-gradient(transparent, rgba(16, 17, 22, 0.45));
 }
 .modal-hero .verified-badge { position: absolute; left: 20px; bottom: 16px; z-index: 2; }
-.modal-body { padding: 26px; }
+.modal-body { padding: 26px 26px 22px; }
 .modal-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 .modal-title-row h2 { font-size: 26px; letter-spacing: -0.8px; margin: 0 0 6px; }
 .modal-title-row p { color: var(--muted); font-size: 13px; margin: 0; display: flex; align-items: center; gap: 5px; }
