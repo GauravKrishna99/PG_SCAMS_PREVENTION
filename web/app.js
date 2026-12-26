@@ -393,7 +393,15 @@ function updateJourney() {
 function renderLandlords() {
   return `
     <section class="landlord-hero"><div class="landlord-hero-inner">
-      <div><span class="eyebrow">For genuine property owners</span><h1>Good properties deserve <span>verified demand.</span></h1><p>Join a trust-first student housing network. Show your paperwork once, cut no-shows with a fair token policy (no-show split: 50% landlord / 50% student), and build a professional rental record with every tenant.</p><div class="role-list"><div>${icon('check-circle')} Verification badge that means something</div><div>${icon('check-circle')} Fewer no-shows (fair 50/50 token split)</div><div>${icon('check-circle')} Documented terms and payment checkpoints</div></div></div>
+      <div><span class="eyebrow">For genuine property owners</span><h1>Good properties deserve <span>verified demand.</span></h1><p>Join a trust-first student housing network. Show your paperwork once, cut no-shows with a fair token policy (no-show split: 50% landlord / 50% student), and build a professional rental record with every tenant.</p><div class="role-list"><div>${icon('check-circle')} Verification badge that means something</div><div>${icon('check-circle')} Fewer no-shows (fair 50/50 token split)</div><div>${icon('check-circle')} Documented terms and payment checkpoints</div></div>
+        <div style="margin-top:22px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;max-width:520px">
+          <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)">How we verify landlords</p>
+          <div class="checklist" style="gap:10px">
+            <div>${icon('file')}<div><strong>Ownership / electricity bill</strong><span>Property document or recent utility bill must match the listed address.</span></div></div>
+            <div>${icon('eye')}<div><strong>Live video walkthrough</strong><span>Quick live check confirms the room/property exists as shown.</span></div></div>
+            <div>${icon('wallet')}<div><strong>Bank account match</strong><span>Payout account name must match the verified owner/manager.</span></div></div>
+          </div>
+        </div></div>
       <div class="landlord-form-card"><h3>Start your property profile</h3><p>Submit your details to create a landlord profile for review.</p><form data-form="landlord"><div class="form-grid"><div class="form-field full"><label for="ownerName">Your name</label><input id="ownerName" name="name" placeholder="e.g. Rohit Malhotra" required /></div><div class="form-field full"><label for="propertyName">Property name</label><input id="propertyName" name="property" placeholder="e.g. Maple Residency" required /></div><div class="form-field"><label for="ownerPhone">Mobile number</label><input id="ownerPhone" name="phone" type="tel" placeholder="98765 43210" required /></div><div class="form-field"><label for="propertyCity">City</label><select id="propertyCity" name="city"><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Mumbai</option></select></div><div class="form-field full"><label for="propertyAddress">Property address</label><input id="propertyAddress" name="address" placeholder="Building, street and locality" required /></div><div class="form-field"><label for="propertyType">Property type</label><select id="propertyType" name="type"><option>PG</option><option>Co-living</option><option>Residence</option><option>Independent floor</option></select></div><div class="form-field"><label for="propertyRent">Monthly rent (₹)</label><input id="propertyRent" name="rent" type="number" min="3000" placeholder="9500" required /></div></div><button class="btn btn-primary btn-block" style="margin-top:16px" type="submit">Create demo property profile ${icon('arrow')}</button></form></div>
     </div></section>
     ${state.landlordProfiles.length ? `<section class="section soft-section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Your profiles</span><h2>Submitted property profiles</h2></div></div><div class="detail-grid">${state.landlordProfiles.map(p => `<article class="detail-card"><span class="num">${icon('building')}</span><h3>${esc(p.property)}</h3><p><strong>${esc(p.owner)}</strong> ? ${esc(p.city)} ? ${esc(p.type)}<br/>Rs.${esc(p.rent)}/month ? ${esc(p.address)}</p><p style="margin-top:8px"><span class="status-pill amber">${esc(p.status)}</span> <span style="color:var(--muted);font-size:12px">${esc(p.created)}</span></p></article>`).join('')}</div></div></section>` : ''}
@@ -405,7 +413,24 @@ function renderSafety() {
     <section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">Trust & safety</span><h1>Safety is a process.<br />Not a badge.</h1><p>RentShield is designed around evidence, controlled checkpoints, and clear escalation. Here is what the prototype stands for.</p></div></section>
     <section class="section" id="safety-standards"><div class="section-inner safety-grid">
       <article class="safety-card dark"><span class="eyebrow">Our standard</span><h2>Never trade proof for convenience.</h2><p>A verified badge should represent checks that can be explained. The platform concept separates what is verified, what is simulated, and what still requires human review.</p><div class="checklist"><div>${icon('check-circle')}<div><strong>Visible verification status</strong><span>See pHash checks, rent outliers, and municipal status behind every card.</span></div></div><div>${icon('check-circle')}<div><strong>No blind pre-visit advance</strong><span>The proposed token flow avoids paying an unknown owner directly.</span></div></div><div>${icon('check-circle')}<div><strong>Evidence at the point of visit</strong><span>QR, 15m proximity, and timestamps create a visit trail.</span></div></div><div>${icon('check-circle')}<div><strong>Golden-Hour 1930 readiness</strong><span>Extract 12-digit UTRs fast while police freeze windows are still open.</span></div></div></div></article>
-      <article class="safety-card"><span class="eyebrow">Before you pay</span><h2>Your 60-second safety check.</h2><p>Even on a verified platform, keep these habits. They protect you beyond any single listing.</p><div class="checklist"><div>${icon('eye')}<div><strong>Visit the exact room</strong><span>Do not settle for photos or a different unit.</span></div></div><div>${icon('qr')}<div><strong>Scan the property QR</strong><span>Check that the address and visit are logged.</span></div></div><div>${icon('wallet')}<div><strong>Keep every transaction reference</strong><span>Save 12-digit UTRs, receipts, and the payee account name.</span></div></div><div>${icon('message')}<div><strong>Get terms in writing</strong><span>Deposit, notice period, refunds, and included amenities.</span></div></div></div><div class="report-box" id="safety-tips"><div><h3>Something look suspicious?</h3><p>Report a listing and keep the evidence trail moving.</p></div><button class="btn btn-light btn-sm" data-action="report-listing">Report a listing</button></div></article>
+      <article class="safety-card" id="safety-tips"><span class="eyebrow">Before you pay</span><h2>Your 60-second safety check.</h2><p>Even on a verified platform, keep these habits. They protect you beyond any single listing.</p><div class="checklist"><div>${icon('eye')}<div><strong>Visit the exact room</strong><span>Do not settle for photos or a different unit.</span></div></div><div>${icon('qr')}<div><strong>Scan the property QR</strong><span>Check that the address and visit are logged.</span></div></div><div>${icon('wallet')}<div><strong>Keep every transaction reference</strong><span>Save 12-digit UTRs, receipts, and the payee account name.</span></div></div><div>${icon('message')}<div><strong>Get terms in writing</strong><span>Deposit, notice period, refunds, and included amenities.</span></div></div></div><div class="report-box"><div><h3>Something look suspicious?</h3><p>Report a listing and keep the evidence trail moving.</p></div><button class="btn btn-light btn-sm" data-action="report-listing">Report a listing</button></div></article>
+    </div></section>
+    <section class="section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Check a message</span><h2>Paste a WhatsApp / broker message.</h2><p>Get a quick rule-based risk check before you pay or visit.</p></div></div>
+      <div class="detail-grid scam-check-grid">
+        <article class="detail-card" style="padding:20px">
+          <label for="scamMessage" style="display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Message text</label>
+          <textarea id="scamMessage" rows="7" placeholder="Paste message here... e.g. Pay ?2000 token now, 5 other students waiting, no visit needed" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:13px;line-height:1.6;resize:vertical;background:#fff"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-primary btn-sm" data-action="check-scam-message">Check risk ${icon('arrow')}</button>
+            <button class="btn btn-light btn-sm" data-action="fill-scam-sample">Use sample</button>
+          </div>
+        </article>
+        <article class="detail-card" id="scamResult" style="padding:20px;min-height:220px">
+          <span class="eyebrow">Result</span>
+          <h3 style="margin-top:8px">No message checked yet.</h3>
+          <p style="margin-top:8px">Paste a message to see risk score and red flags.</p>
+        </article>
+      </div>
     </div></section>
     <section class="section soft-section" id="safety-payments"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Prototype transparency</span><h2>What is real in this demo?</h2></div></div><div class="detail-grid"><article class="detail-card"><span class="num">${icon('check')}</span><h3>Working interactions</h3><p>Search, filters, saved homes, visit booking, dashboard state, QR preview, dispute forms, and the UTR SMS parser work locally in your browser.</p></article><article class="detail-card"><span class="num">${icon('lock')}</span><h3>Simulated money flows</h3><p>No real payment is collected. Token holds, escrow, and releases are visual demonstrations of the proposed PA flow.</p></article><article class="detail-card"><span class="num">${icon('users')}</span><h3>Conceptual verification</h3><p>Listings and risk scores are sample data. A production launch would require licensed partners, KYC, legal review, and live verification operations.</p></article></div></div></section>`;
 }
@@ -416,6 +441,41 @@ function dashProgress() {
 
 function activeProperty() { return getProperty(state.activeRental.propertyId); }
 function activeBooking() { return state.bookings.find((booking) => booking.propertyId === state.activeRental.propertyId) || state.bookings[0]; }
+
+function analyzeScamMessage(text = '') {
+  const t = (text || '').toLowerCase();
+  const flags = [];
+  const add = (pts, label) => flags.push({ pts, label });
+  if (/(token|advance|pay now|send money|deposit now|book now|gpay|paytm|phonepe|upi)/.test(t) && /(before|now|today|immediately|first|to confirm|lock|hold)/.test(t)) add(30, 'Advance/token payment pressure before visit');
+  else if (/(token|advance|pay now|send money|deposit now)/.test(t)) add(20, 'Advance payment requested');
+  if (/(urgent|hurry|only|last room|few left|many students|others waiting|5 students|10 students|limited)/.test(t)) add(15, 'Artificial urgency / scarcity pressure');
+  if (/(no visit|without visit|don't visit|do not visit|no need to visit|direct booking)/.test(t)) add(20, 'Asks to pay/book without visiting');
+  if (/(send screenshot|personal number|whatsapp only|dm only|outside platform)/.test(t)) add(10, 'Pushes off-platform/unverifiable payment');
+  if (/(too cheap|very cheap|half price|below market|discount|80% off|50% off)/.test(t)) add(10, 'Too-good-to-be-true pricing claim');
+  if (/(otp|aadhaar photo|aadhar photo|card number|cvv|pin)/.test(t)) add(15, 'Sensitive info/OTP requested');
+  if (/(refundable.*no receipt|cash only|no receipt)/.test(t)) add(10, 'No receipt / weak payment trail');
+  const score = Math.min(100, flags.reduce((n,f)=>n+f.pts,0));
+  const level = score >= 60 ? 'High risk' : score >= 30 ? 'Medium risk' : 'Low risk';
+  const color = score >= 60 ? '#d45a4a' : score >= 30 ? '#c27a12' : '#3e8b5a';
+  return { score, level, color, flags };
+}
+
+function renderScamResult(text) {
+  const box = document.getElementById('scamResult');
+  if (!box) return;
+  const r = analyzeScamMessage(text);
+  const flags = r.flags.length ? `<ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7">${r.flags.map(f=>`<li><strong style="color:var(--ink)">${esc(f.label)}</strong> <span style="color:var(--muted)">(+${f.pts})</span></li>`).join('')}</ul>` : `<p style="margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7">No obvious scam phrases detected. Still verify in person and keep payment trail.</p>`;
+  box.innerHTML = `
+    <span class="eyebrow">Result</span>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+      <div style="width:54px;height:54px;border-radius:14px;background:${r.color}1a;color:${r.color};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px">${r.score}</div>
+      <div><h3 style="margin:0 0 4px">${r.level}</h3><p style="margin:0;color:var(--muted);font-size:12px">Rule-based check (demo). Not legal/financial advice.</p></div>
+    </div>
+    ${flags}
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-light btn-sm" data-action="go-recovery">Open Recovery Kit</button>
+    </div>`;
+}
 
 function parseRecoverySms(text = '') {
   const utrMatch = text.match(/(?:utr|ref(?:\s*no)?|upi\s*ref(?:\s*no)?|txn(?:\s*id)?|rrn)[^0-9]{0,12}(\d{12})/i) || text.match(/\b(\d{12})\b/);
@@ -686,7 +746,7 @@ function renderRoute() {
   const route = currentRoute();
   syncHeaderAvatar();
   if (!getUser() && !isGuest()) { openSignIn(false); }
-  if (route === 'dashboard' && !getUser()) { openSignIn(true); }
+  if (route === 'dashboard' && !getUser()) { location.hash = 'home'; openSignIn(false); return; }
   const view = $('#view');
   const renderers = { home: renderHome, listings: renderListings, how: renderHow, landlords: renderLandlords, safety: renderSafety, dashboard: renderDashboard };
   view.innerHTML = (renderers[route] || renderHome)();
@@ -872,12 +932,15 @@ document.addEventListener('click', (event) => {
     return;
   }
   const action = actionEl.dataset.action;
+  if (action === 'check-scam-message') { const t = document.getElementById('scamMessage'); renderScamResult(t ? t.value : ''); }
+  if (action === 'fill-scam-sample') { const t = document.getElementById('scamMessage'); if (t) { t.value = 'Hi, room available near campus. Pay Rs 2000 token now to lock it, 5 other students waiting. No visit needed, I will send location after payment.'; renderScamResult(t.value); } }
+  if (action === 'go-recovery') { state.dashTab = 'recovery'; if (currentRoute()==='dashboard') { renderRoute(); window.scrollTo({top:0,behavior:'smooth'}); } else { location.hash = 'dashboard'; } }
   if (action === 'toggle-menu') $('#mainNav').classList.toggle('open');
   if (action === 'close-modal') { const ov = document.querySelector('.modal-overlay'); if (ov && ov.dataset.locked === '1') return; closeModal(); }
   if (action === 'continue-guest') { setGuest(); const ov=document.querySelector('.modal-overlay'); if(ov) ov.dataset.locked='0'; closeModal(); toast('Browsing as guest. Sign in when you want to book.'); }
   if (action === 'logout') { clearUser(); clearGuest(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
   const needsAuth = ['book-visit','open-profile','go-dashboard','view-qr','report-listing','new-dispute','verify-visit','release-escrow','confirm-release'].includes(action);
-  if (needsAuth && !getUser()) { openSignIn(true); toast('Please sign in to continue.'); return; }
+  if (needsAuth && !getUser()) { openSignIn(false); toast('Please sign in to continue.'); return; }
   if (action === 'save') {
     const id = actionEl.dataset.id;
     const exists = state.saved.includes(id);
@@ -901,7 +964,7 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'journey-step') { state.journeyStep = Number(actionEl.dataset.step); updateJourney(); }
   if (action === 'journey-next') { state.journeyStep = (state.journeyStep + 1) % journey.length; updateJourney(); }
-  if (action === 'dash-tab') { if (!getUser()) { openSignIn(true); return; } state.dashTab = actionEl.dataset.tab; renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (action === 'dash-tab') { if (!getUser()) { openSignIn(false); return; } state.dashTab = actionEl.dataset.tab; renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (action === 'select-booking') {
     state.activeRental = { propertyId: actionEl.dataset.id, visitVerified: false, escrowReleased: false };
     persist();
