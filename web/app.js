@@ -139,7 +139,7 @@ function loadState() {
 let state = loadState();
 const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
 const getProperty = (id) => properties.find((property) => property.id === id) || properties[0];
-const hasVerifiedStay = (propertyId) => (state.activeRental.propertyId === propertyId && state.activeRental.visitVerified) || state.bookings.some(b => b.propertyId === propertyId && b.status === 'Verified');
+const hasVerifiedStay = (propertyId) => state.bookings.some(b => b.propertyId === propertyId && b.movedIn === true);
 const userReviewed = (propertyId) => { const u = getUser(); return !!u && state.reviews.some(r => r.propertyId === propertyId && r.phone === u.phone); };
 const propertyReviews = (propertyId) => state.reviews.filter(r => r.propertyId === propertyId);
 const currentRoute = () => (location.hash.replace(/^#/, '').split('?')[0] || 'home');
@@ -817,7 +817,7 @@ function reviewsBlock(propertyId){
         <textarea id="reviewText" name="text" placeholder="How was your verified stay/visit?" required style="min-height:80px"></textarea>
       </div>
       <button class="btn btn-primary" type="submit">Post verified review ${icon('arrow')}</button>
-    </form>` : (hasVerifiedStay(propertyId) ? '<p style="color:#3a9d6a;font-size:12px;margin-top:12px;font-weight:700">You already reviewed this stay.</p>' : '<p style="color:var(--muted);font-size:12px;margin-top:12px">Only guests with a verified visit can review. Book and verify your visit to leave a review.</p>');
+    </form>` : (hasVerifiedStay(propertyId) ? '<p style="color:#3a9d6a;font-size:12px;margin-top:12px;font-weight:700">You already reviewed this stay.</p>' : '<p style="color:var(--muted);font-size:12px;margin-top:12px">Only tenants who completed move-in can review.</p>');
   return `<div class="modal-section"><h3>Verified-stay reviews (${list.length})</h3>${items}${form}</div>`;
 }
 function openProperty(id) {
@@ -998,6 +998,8 @@ document.addEventListener('click', (event) => {
   if (action === 'release-escrow') openReleaseConfirm();
   if (action === 'confirm-release') {
     state.activeRental.escrowReleased = true;
+    const booking = activeBooking();
+    if (booking) booking.movedIn = true;
     persist(); closeModal(); renderRoute(); toast('Demo escrow released. Rental journey complete.');
   }
   if (action === 'report-listing') { event.preventDefault(); openReport(); }
@@ -1105,7 +1107,7 @@ document.addEventListener('submit', (event) => {
   if (type === 'review') {
     const propertyId = form.dataset.id;
     const u = getUser() || {};
-    if (!hasVerifiedStay(propertyId)) { toast('Only verified-stay guests can review.'); return; }
+    if (!hasVerifiedStay(propertyId)) { toast('Only tenants who completed move-in can review.'); return; }
     if (userReviewed(propertyId)) { toast('You already reviewed this stay.'); return; }
     const review = { propertyId, name: u.name || 'Guest', phone: u.phone || '', rating: Math.min(5, Math.max(1, Number(data.get('rating') || 5))), text: String(data.get('text') || '').trim(), date: new Date().toISOString().slice(0,10), verified: true };
     if (!review.text) { toast('Write a short review.'); return; }
