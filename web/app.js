@@ -68,6 +68,8 @@ const journey = [
 ];
 
 const SAMPLE_SCAM_SMS = 'Dear Customer, Rs.3500.00 debited from A/c XX4821 on 06-12-26 to VPA army.gatepass88@okaxis (UPI Ref No 634019827451). If not you, report immediately.';
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const daysFromNowISO = (n) => { const d=new Date(); d.setDate(d.getDate()+n); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const STORAGE_KEY = 'rentshield-demo-v1';
 const USER_KEY = 'rentshield-user';
 const DB_KEY = 'rentshield-users-db';
