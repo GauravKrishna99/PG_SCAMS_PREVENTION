@@ -71,6 +71,7 @@ const SAMPLE_SCAM_SMS = 'Dear Customer, Rs.3500.00 debited from A/c XX4821 on 06
 const STORAGE_KEY = 'rentshield-demo-v1';
 const USER_KEY = 'rentshield-user';
 const DB_KEY = 'rentshield-users-db';
+const GUEST_KEY = 'rentshield-guest';
 const FORM_ENDPOINT = '';
 const SUPABASE_URL = 'https://ebuctspeojwdipyzeyfi.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_fnr_K7Qsi2PP2YYf-Wa-ng_njSWVHgp';
@@ -83,6 +84,9 @@ const supabaseInsert = (table, row) => {
   }).catch(() => {});
 };
 const getUser = () => { try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; } };
+const isGuest = () => localStorage.getItem(GUEST_KEY) === '1';
+const setGuest = () => localStorage.setItem(GUEST_KEY, '1');
+const clearGuest = () => localStorage.removeItem(GUEST_KEY);
 const getUsersDb = () => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch { return []; } };
 const saveUser = (user) => {
   const record = { ...user, at: new Date().toISOString() };
@@ -400,10 +404,10 @@ function renderSafety() {
   return `
     <section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">Trust & safety</span><h1>Safety is a process.<br />Not a badge.</h1><p>RentShield is designed around evidence, controlled checkpoints, and clear escalation. Here is what the prototype stands for.</p></div></section>
     <section class="section"><div class="section-inner safety-grid">
-      <article class="safety-card dark"><span class="eyebrow">Our standard</span><h2>Never trade proof for convenience.</h2><p>A verified badge should represent checks that can be explained. The platform concept separates what is verified, what is simulated, and what still requires human review.</p><div class="checklist"><div>${icon('check-circle')}<div><strong>Visible verification status</strong><span>See pHash checks, rent outliers, and municipal status behind every card.</span></div></div><div>${icon('check-circle')}<div><strong>No blind pre-visit advance</strong><span>The proposed token flow avoids paying an unknown owner directly.</span></div></div><div>${icon('check-circle')}<div><strong>Evidence at the point of visit</strong><span>QR, 15m proximity, and timestamps create a visit trail.</span></div></div><div>${icon('check-circle')}<div><strong>Golden-Hour 1930 readiness</strong><span>Extract 12-digit UTRs fast while police freeze windows are still open.</span></div></div></div></article>
-      <article class="safety-card"><span class="eyebrow">Before you pay</span><h2>Your 60-second safety check.</h2><p>Even on a verified platform, keep these habits. They protect you beyond any single listing.</p><div class="checklist"><div>${icon('eye')}<div><strong>Visit the exact room</strong><span>Do not settle for photos or a different unit.</span></div></div><div>${icon('qr')}<div><strong>Scan the property QR</strong><span>Check that the address and visit are logged.</span></div></div><div>${icon('wallet')}<div><strong>Keep every transaction reference</strong><span>Save 12-digit UTRs, receipts, and the payee account name.</span></div></div><div>${icon('message')}<div><strong>Get terms in writing</strong><span>Deposit, notice period, refunds, and included amenities.</span></div></div></div><div class="report-box"><div><h3>Something look suspicious?</h3><p>Report a listing and keep the evidence trail moving.</p></div><button class="btn btn-light btn-sm" data-action="report-listing">Report a listing</button></div></article>
+      <article class="safety-card dark" id="safety-standards"><span class="eyebrow">Our standard</span><h2>Never trade proof for convenience.</h2><p>A verified badge should represent checks that can be explained. The platform concept separates what is verified, what is simulated, and what still requires human review.</p><div class="checklist"><div>${icon('check-circle')}<div><strong>Visible verification status</strong><span>See pHash checks, rent outliers, and municipal status behind every card.</span></div></div><div>${icon('check-circle')}<div><strong>No blind pre-visit advance</strong><span>The proposed token flow avoids paying an unknown owner directly.</span></div></div><div>${icon('check-circle')}<div><strong>Evidence at the point of visit</strong><span>QR, 15m proximity, and timestamps create a visit trail.</span></div></div><div>${icon('check-circle')}<div><strong>Golden-Hour 1930 readiness</strong><span>Extract 12-digit UTRs fast while police freeze windows are still open.</span></div></div></div></article>
+      <article class="safety-card" id="safety-tips"><span class="eyebrow">Before you pay</span><h2>Your 60-second safety check.</h2><p>Even on a verified platform, keep these habits. They protect you beyond any single listing.</p><div class="checklist"><div>${icon('eye')}<div><strong>Visit the exact room</strong><span>Do not settle for photos or a different unit.</span></div></div><div>${icon('qr')}<div><strong>Scan the property QR</strong><span>Check that the address and visit are logged.</span></div></div><div>${icon('wallet')}<div><strong>Keep every transaction reference</strong><span>Save 12-digit UTRs, receipts, and the payee account name.</span></div></div><div>${icon('message')}<div><strong>Get terms in writing</strong><span>Deposit, notice period, refunds, and included amenities.</span></div></div></div><div class="report-box"><div><h3>Something look suspicious?</h3><p>Report a listing and keep the evidence trail moving.</p></div><button class="btn btn-light btn-sm" data-action="report-listing">Report a listing</button></div></article>
     </div></section>
-    <section class="section soft-section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Prototype transparency</span><h2>What is real in this demo?</h2></div></div><div class="detail-grid"><article class="detail-card"><span class="num">${icon('check')}</span><h3>Working interactions</h3><p>Search, filters, saved homes, visit booking, dashboard state, QR preview, dispute forms, and the UTR SMS parser work locally in your browser.</p></article><article class="detail-card"><span class="num">${icon('lock')}</span><h3>Simulated money flows</h3><p>No real payment is collected. Token holds, escrow, and releases are visual demonstrations of the proposed PA flow.</p></article><article class="detail-card"><span class="num">${icon('users')}</span><h3>Conceptual verification</h3><p>Listings and risk scores are sample data. A production launch would require licensed partners, KYC, legal review, and live verification operations.</p></article></div></div></section>`;
+    <section class="section soft-section" id="safety-payments"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Prototype transparency</span><h2>What is real in this demo?</h2></div></div><div class="detail-grid"><article class="detail-card"><span class="num">${icon('check')}</span><h3>Working interactions</h3><p>Search, filters, saved homes, visit booking, dashboard state, QR preview, dispute forms, and the UTR SMS parser work locally in your browser.</p></article><article class="detail-card"><span class="num">${icon('lock')}</span><h3>Simulated money flows</h3><p>No real payment is collected. Token holds, escrow, and releases are visual demonstrations of the proposed PA flow.</p></article><article class="detail-card"><span class="num">${icon('users')}</span><h3>Conceptual verification</h3><p>Listings and risk scores are sample data. A production launch would require licensed partners, KYC, legal review, and live verification operations.</p></article></div></div></section>`;
 }
 
 function dashProgress() {
@@ -626,6 +630,7 @@ function updateRecoveryOutput() {
 
 
 
+
 function openSignIn(force=true) {
   openModal(`<div class="modal-body" style="padding:28px">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
@@ -633,7 +638,7 @@ function openSignIn(force=true) {
       <div>
         <p style="margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)">RentShield</p>
         <h2 style="font-size:24px;margin:0;letter-spacing:-.7px;line-height:1.1">Sign in to continue</h2>
-        <p style="color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.5">Enter your details to browse and save stays.</p>
+        <p style="color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.5">Enter your details to book, save, and track visits.</p>
       </div>
     </div>
     <form id="signInForm">
@@ -654,7 +659,8 @@ function openSignIn(force=true) {
       <div class="form-actions" style="margin-top:18px">
         <button class="btn btn-primary btn-block" type="submit">Continue <svg><use href="#i-arrow"/></svg></button>
       </div>
-      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Your details are saved securely.</p>
+      ${force ? '' : '<button class="btn btn-light btn-block" type="button" data-action="continue-guest" style="margin-top:10px">Browse as guest</button>'}
+      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Demo: sign-in saves your details for bookings and dashboard.</p>
     </form>
   </div>`, true);
   const overlay = document.querySelector('.modal-overlay');
@@ -679,7 +685,8 @@ function syncHeaderAvatar() {
 function renderRoute() {
   const route = currentRoute();
   syncHeaderAvatar();
-  if (!getUser()) { openSignIn(true); }
+  if (!getUser() && !isGuest()) { openSignIn(false); }
+  if (route === 'dashboard' && !getUser()) { openSignIn(true); }
   const view = $('#view');
   const renderers = { home: renderHome, listings: renderListings, how: renderHow, landlords: renderLandlords, safety: renderSafety, dashboard: renderDashboard };
   view.innerHTML = (renderers[route] || renderHome)();
@@ -843,10 +850,20 @@ document.addEventListener('click', (event) => {
     if (event.target.classList.contains('modal-overlay')) { if (event.target.dataset.locked !== '1') closeModal(); }
     return;
   }
+  const safetyTarget = actionEl.dataset.safety;
+  if (safetyTarget) {
+    event.preventDefault();
+    const go = () => { const el = document.getElementById('safety-' + safetyTarget) || document.getElementById('safety-tips'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); };
+    if (currentRoute() !== 'safety') { location.hash = 'safety'; setTimeout(go, 120); } else { go(); }
+    return;
+  }
   const action = actionEl.dataset.action;
   if (action === 'toggle-menu') $('#mainNav').classList.toggle('open');
   if (action === 'close-modal') { const ov = document.querySelector('.modal-overlay'); if (ov && ov.dataset.locked === '1') return; closeModal(); }
-  if (action === 'logout') { clearUser(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(true); }
+  if (action === 'continue-guest') { setGuest(); const ov=document.querySelector('.modal-overlay'); if(ov) ov.dataset.locked='0'; closeModal(); toast('Browsing as guest. Sign in when you want to book.'); }
+  if (action === 'logout') { clearUser(); clearGuest(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
+  const needsAuth = ['book-visit','open-profile','go-dashboard','view-qr','report-listing','new-dispute','verify-visit','release-escrow','confirm-release'].includes(action);
+  if (needsAuth && !getUser()) { openSignIn(true); toast('Please sign in to continue.'); return; }
   if (action === 'save') {
     const id = actionEl.dataset.id;
     const exists = state.saved.includes(id);
@@ -870,7 +887,7 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'journey-step') { state.journeyStep = Number(actionEl.dataset.step); updateJourney(); }
   if (action === 'journey-next') { state.journeyStep = (state.journeyStep + 1) % journey.length; updateJourney(); }
-  if (action === 'dash-tab') { state.dashTab = actionEl.dataset.tab; renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (action === 'dash-tab') { if (!getUser()) { openSignIn(true); return; } state.dashTab = actionEl.dataset.tab; renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (action === 'select-booking') {
     state.activeRental = { propertyId: actionEl.dataset.id, visitVerified: false, escrowReleased: false };
     persist();
@@ -893,7 +910,7 @@ document.addEventListener('click', (event) => {
     state.activeRental.escrowReleased = true;
     persist(); closeModal(); renderRoute(); toast('Demo escrow released. Rental journey complete.');
   }
-  if (action === 'report-listing') openReport();
+  if (action === 'report-listing') { event.preventDefault(); openReport(); }
   if (action === 'new-dispute') openDispute();
   if (action === 'open-profile') openProfile();
   if (action === 'reset-demo') { state = clone(defaultState); persist(); closeModal(); renderRoute(); toast('Demo data reset.'); }
@@ -959,6 +976,7 @@ document.addEventListener('submit', (event) => {
     openBookingSuccess(booking);
   }
   if (type === 'landlord') {
+    if (!getUser()) { openSignIn(true); toast('Please sign in to submit a property profile.'); return; }
     const u = getUser() || {};
     const profile = {
       id: `LP-${Math.floor(1000 + Math.random()*9000)}`,

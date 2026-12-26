@@ -1236,14 +1236,15 @@ svg {
   background: #ffffff;
   border-top: 1px solid var(--line);
   margin: 24px -26px -26px;
-  padding: 15px 26px;
+  padding: 16px 26px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
+  flex-wrap: wrap;
 }
-.modal-footer small { display: block; color: var(--muted); font-size: 11px; }
-.modal-footer strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.modal-footer small { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 2px; }
+.modal-footer strong { display: block; font-size: 13px; margin-bottom: 4px; }
 .booking-summary {
   background: var(--soft);
   border-radius: 12px;
@@ -1260,13 +1261,13 @@ svg {
 
 .toast-root {
   position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 20px;
+  right: 20px;
   z-index: 150;
   display: grid;
   gap: 8px;
   pointer-events: none;
+  justify-items: end;
 }
 .toast {
   background: var(--ink);
@@ -1390,9 +1391,12 @@ svg {
   .dashboard-shell { grid-template-columns: 1fr; padding-top: 20px; }
   .dash-sidebar { position: static; padding: 10px; }
   .dash-user, .demo-note { display: none; }
-  .dash-nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 2px; scrollbar-width: none; }
-  .dash-nav::-webkit-scrollbar { display: none; }
-  .dash-nav button { white-space: nowrap; }
+  .dash-nav { display: flex; overflow-x: auto; gap: 6px; padding: 2px 24px 4px 2px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .dash-nav::-webkit-scrollbar { height: 4px; }
+  .dash-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 4px; }
+  .dash-nav button { white-space: nowrap; flex: 0 0 auto; }
+  .dash-sidebar { position: relative; }
+  .dash-sidebar::after { content: ''; position: absolute; top: 8px; right: 8px; bottom: 8px; width: 26px; background: linear-gradient(to right, rgba(24,26,31,0), rgba(24,26,31,.95)); pointer-events: none; border-radius: 0 10px 10px 0; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -1448,10 +1452,10 @@ svg {
   .modal-title-row { flex-direction: column; gap: 10px; }
   .modal-price { text-align: left; }
   .protection-checks { grid-template-columns: 1fr; }
-  .modal-footer { bottom: -20px; margin: 20px -20px -20px; padding: 14px 20px; align-items: stretch; flex-direction: column; }
+  .modal-footer { bottom: -20px; margin: 20px -20px -20px; padding: 14px 20px 18px; align-items: stretch; flex-direction: column; gap: 12px; }
   .modal-footer .btn { width: 100%; }
-  .toast-root { top: 14px; left: 14px; right: 14px; transform: none; }
-  .toast { max-width: none; }
+  .toast-root { bottom: 14px; left: 14px; right: 14px; justify-items: stretch; }
+  .toast { max-width: none; width: 100%; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
   .footer-bottom { flex-direction: column; gap: 8px; }
 }
