@@ -734,7 +734,7 @@ function openSignIn(force=true) {
         <button class="btn btn-primary btn-block" type="submit">Continue <svg><use href="#i-arrow"/></svg></button>
       </div>
       ${force ? '' : '<button class="btn btn-light btn-block" type="button" data-action="continue-guest" style="margin-top:10px">Browse as guest</button>'}
-      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Demo notice: your name/phone (and reports/bookings you submit) are saved to this browser and a demo database for tracking. Don?t enter real payment details.</p>
+      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Demo notice: your name/phone (and reports/bookings you submit) are saved to this browser and a demo database for tracking. Don&rsquo;t enter real payment details.</p>
     </form>
   </div>`, true);
   const overlay = document.querySelector('.modal-overlay');
@@ -795,7 +795,7 @@ function closeModal() {
 }
 
 
-function stars(n){ return '<span style="color:#f2a93b;letter-spacing:1px">' + '?'.repeat(n) + '<span style="color:#d7dbe3">' + '?'.repeat(5-n) + '</span></span>'; }
+function stars(n){ return '<span style="color:#f2a93b;letter-spacing:1px">' + '&#9733;'.repeat(n) + '<span style="color:#d7dbe3">' + '&#9734;'.repeat(5-n) + '</span></span>'; }
 function reviewsBlock(propertyId){
   const list = propertyReviews(propertyId);
   const can = hasVerifiedStay(propertyId) && !userReviewed(propertyId);
@@ -805,7 +805,7 @@ function reviewsBlock(propertyId){
         <strong style="font-size:13px">${esc(r.name||'Guest')}</strong>
         <span style="font-size:11px;color:var(--muted)">${esc(r.date||'')}</span>
       </div>
-      <div style="margin-bottom:6px">${stars(Number(r.rating)||5)} <span style="font-size:11px;color:#3a9d6a;font-weight:700;margin-left:6px">? Verified stay</span></div>
+      <div style="margin-bottom:6px">${stars(Number(r.rating)||5)} <span style="font-size:11px;color:#3a9d6a;font-weight:700;margin-left:6px">&#10003; Verified stay</span></div>
       <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">${esc(r.text||'')}</p>
     </div>`).join('') : '<p style="color:var(--muted);font-size:13px;margin:0">No verified-stay reviews yet.</p>';
   const form = can ? `
