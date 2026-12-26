@@ -104,7 +104,7 @@ const defaultState = {
   saved: ['rs-101', 'rs-104'],
   bookings: [{ id: 'VIS-2048', propertyId: 'rs-102', date: '2026-12-12', time: '11:00 AM', status: 'Visit scheduled', proximity: null }],
   activeRental: { propertyId: 'rs-102', visitVerified: false, escrowReleased: false },
-  disputes: [{ id: 'DSP-1092', propertyId: 'rs-102', issue: 'Deposit not reflected', status: 'Under review', created: '05 Dec 2026' }],
+  disputes: [],
   reports: [],
   reviews: [],
   landlordProfiles: [],
@@ -125,6 +125,7 @@ function loadState() {
       activeRental: { ...defaultState.activeRental, ...(stored.activeRental || {}) },
       listings: { ...defaultState.listings, ...(stored.listings || {}) },
       bookings: Array.isArray(stored.bookings) && stored.bookings.length ? stored.bookings : clone(defaultState.bookings),
+      disputes: Array.isArray(stored.disputes) ? stored.disputes.filter(d => d && d.id !== 'DSP-1092') : [],
       reviews: Array.isArray(stored.reviews) ? stored.reviews : [],
       landlordProfiles: Array.isArray(stored.landlordProfiles) ? stored.landlordProfiles : []
     };
