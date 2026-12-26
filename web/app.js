@@ -51,7 +51,7 @@ const properties = [
 
 const protectionLayers = [
   { icon: 'search', title: 'Listing Shield', short: 'Screen the listing before you commit.', text: '64-bit pHash photo checks, rent-vs-median outlier scoring, and transparent municipal status badges surface risk without delisting affordable stays.' },
-  { icon: 'wallet', title: 'Fair Visit Token', short: 'Commitment, with fair no-show split.', text: 'A Rs.500 visit token creates real commitment. If the student shows up, it is adjusted/refunded. If the student does not show up, 50% goes to the landlord and 50% is returned to the student.' },
+  { icon: 'wallet', title: 'Fair Visit Token', short: 'Commitment, with fair no-show split.', text: 'A Rs 500 visit token creates real commitment. If the student shows up, it is adjusted/refunded. If the student does not show up, 50% goes to the landlord and 50% is returned to the student.' },
   { icon: 'qr', title: 'Door QR Verification', short: 'Prove the room is the room.', text: 'A property-specific QR and 15-metre proximity check confirm the visit at the actual address, eliminating phantom visits and last-minute swaps.' },
   { icon: 'key', title: 'Move-in Deposit Escrow', short: 'Release funds only at checkpoints.', text: 'The proposed partner-led escrow holds the deposit and move-in amount until the visit, room, and agreed terms are verified.' },
   { icon: 'clock', title: 'Golden-Hour Recovery Kit', short: 'Capture evidence while it is fresh.', text: 'Extracts 12-digit UTRs and UPI details from bank SMS alerts into a structured MHA 1930 / CFCFRMS evidence packet within minutes.' },
@@ -61,7 +61,7 @@ const protectionLayers = [
 const journey = [
   { icon: 'search', title: 'Discover', detail: 'Browse student-friendly stays near your campus. Every card shows its risk score, pHash status, and transparent municipal badge.' },
   { icon: 'shield', title: 'Screen', detail: 'RentShield checks 64-bit image hashes (ΔH > 5), compares rent against the locality median, and surfaces risk flags before you pay anything.' },
-  { icon: 'calendar', title: 'Reserve', detail: 'Choose a visit slot with a simulated Rs.500 visit token. Show up and it is adjusted/refunded. No-show: 50% goes to the landlord, 50% returns to the student.' },
+  { icon: 'calendar', title: 'Reserve', detail: 'Choose a visit slot with a simulated Rs 500 visit token. Show up and it is adjusted/refunded. No-show: 50% goes to the landlord, 50% returns to the student.' },
   { icon: 'qr', title: 'Verify visit', detail: 'At the property, scan the door QR within 15 metres of the entrance. The demo logs proximity and timestamp against your booking.' },
   { icon: 'key', title: 'Move in', detail: 'After the visit is verified, the proposed deposit escrow becomes available. Room details and agreed terms are reconfirmed.' },
   { icon: 'lock', title: 'Protect', detail: 'Your UTR details, visit evidence, and Golden-Hour 1930 packet stay ready in the dashboard if you ever need to raise a dispute.' }
@@ -165,7 +165,7 @@ function propertyCard(property) {
         <img src="${property.image}" alt="${escapeHtml(property.name)} room" loading="lazy" />
         ${verifiedBadge()}
         <button class="save-btn ${saved ? 'saved' : ''}" data-action="save" data-id="${property.id}" aria-label="${saved ? 'Remove from saved' : 'Save property'}">${icon('heart')}</button>
-        <span class="property-type">${(() => { const g = property.gender === 'Any' ? 'Co-living' : property.gender; return g === property.type ? g : g + ' ? ' + property.type; })()}</span>
+        <span class="property-type">${(() => { const g = property.gender === 'Any' ? 'Co-living' : property.gender; return g === property.type ? g : g + ' · ' + property.type; })()}</span>
       </div>
       <div class="property-body">
         <div class="property-location">${icon('pin')} ${property.location} · ${property.nearby}</div>
@@ -285,7 +285,7 @@ function renderHome() {
         <div class="faq-intro"><span class="eyebrow">Good questions</span><h2>Clarity before<br />you commit.</h2><p>RentShield is a prototype for a safer rental journey. Here is what the current experience is designed to show.</p><a class="text-link" href="#safety">Read our safety standards ${icon('arrow')}</a></div>
         <div class="faq-list">
           <details class="faq-item" open><summary>Does RentShield take my rent directly?</summary><p>In this prototype, all payments are simulated. The proposed model uses a licensed payment partner and an escrow-style checkpoint flow, with funds released only after agreed verification steps.</p></details>
-          <details class="faq-item"><summary>What does the Rs.500 visit token mean?</summary><p>It is a commitment deposit for a scheduled visit (not an advance to the owner). If the student shows up and verifies the visit, the token is adjusted/refunded as per policy. If the student does not show up, 50% goes to the landlord and 50% is returned to the student.</p></details>
+          <details class="faq-item"><summary>What does the Rs 500 visit token mean?</summary><p>It is a commitment deposit for a scheduled visit (not an advance to the owner). If the student shows up and verifies the visit, the token is adjusted/refunded as per policy. If the student does not show up, 50% goes to the landlord and 50% is returned to the student.</p></details>
           <details class="faq-item"><summary>Why show informal PGs instead of hiding them?</summary><p>Over 88% of Delhi NCR PGs lack formal municipal licenses. RentShield discloses municipal registration transparently so students have safe options without shrinking affordable supply.</p></details>
           <details class="faq-item"><summary>What happens if a payment goes wrong?</summary><p>The dashboard includes a Golden-Hour Recovery Kit to extract 12-digit UTR details from transaction alerts and keep visit evidence in a structured dispute ledger for MHA 1930 filing.</p></details>
         </div>
@@ -598,7 +598,7 @@ function visitCard(booking = activeBooking()) {
 
 function paymentTimeline() {
   return `<div class="payment-list">
-    <div class="payment-item"><span class="payment-icon">${icon('calendar')}</span><div><strong>Visit token</strong><small>No-show: 50% landlord / 50% student refund</small></div><span>Rs.500</span></div>
+    <div class="payment-item"><span class="payment-icon">${icon('calendar')}</span><div><strong>Visit token</strong><small>No-show: 50% landlord / 50% student refund</small></div><span>Rs 500</span></div>
     <div class="payment-item"><span class="payment-icon">${icon('lock')}</span><div><strong>Security deposit</strong><small>${state.activeRental.escrowReleased ? 'Released after verification' : 'Held in demo escrow'}</small></div><span>${money(activeProperty().deposit)}</span></div>
     <div class="payment-item"><span class="payment-icon">${icon('home')}</span><div><strong>First month rent</strong><small>${state.activeRental.visitVerified ? 'Ready for move-in checkpoint' : 'Unlocks after visit verification'}</small></div><span>${money(activeProperty().rent)}</span></div>
   </div>`;
@@ -613,7 +613,7 @@ function dashboardRentals() {
 
 function dashboardVisits() {
   const active = activeBooking();
-  return `<div class="dash-grid"><article class="panel"><div class="panel-heading"><h2>Upcoming visit</h2><span class="status-pill ${state.activeRental.visitVerified ? '' : 'violet'}">${state.activeRental.visitVerified ? 'Verified' : 'Scheduled'}</span></div>${visitCard(active)}<div class="booking-summary"><div><span>Booking ID</span><strong>${active?.id || 'VIS-2048'}</strong></div><div><span>Property</span><strong>${activeProperty().name}</strong></div><div><span>Proximity rule</span><strong>${state.activeRental.visitVerified ? '11.4m · within 15m limit' : 'Within 15m of door'}</strong></div><div><span>Visit token</span><strong>Rs.500 held (50/50 no-show split)</strong></div></div>${state.activeRental.visitVerified ? `<button class="btn btn-light btn-block" data-action="view-qr">${icon('qr')} Open gate pass</button>` : `<button class="btn btn-primary btn-block" data-action="verify-visit">${icon('qr')} Simulate door QR verification</button>`}</article><article class="panel qr-panel">${qrPanelContent()}</article></div>
+  return `<div class="dash-grid"><article class="panel"><div class="panel-heading"><h2>Upcoming visit</h2><span class="status-pill ${state.activeRental.visitVerified ? '' : 'violet'}">${state.activeRental.visitVerified ? 'Verified' : 'Scheduled'}</span></div>${visitCard(active)}<div class="booking-summary"><div><span>Booking ID</span><strong>${active?.id || 'VIS-2048'}</strong></div><div><span>Property</span><strong>${activeProperty().name}</strong></div><div><span>Proximity rule</span><strong>${state.activeRental.visitVerified ? '11.4m · within 15m limit' : 'Within 15m of door'}</strong></div><div><span>Visit token</span><strong>Rs 500 held (50/50 no-show split)</strong></div></div>${state.activeRental.visitVerified ? `<button class="btn btn-light btn-block" data-action="view-qr">${icon('qr')} Open gate pass</button>` : `<button class="btn btn-primary btn-block" data-action="verify-visit">${icon('qr')} Simulate door QR verification</button>`}</article><article class="panel qr-panel">${qrPanelContent()}</article></div>
     <article class="panel"><div class="panel-heading"><h2>Visit history</h2><span class="status-pill violet">${state.bookings.length} ${state.bookings.length === 1 ? 'visit' : 'visits'}</span></div><table class="dash-table"><thead><tr><th>Property</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>${state.bookings.map((booking) => {
       const prop = getProperty(booking.propertyId);
       const isCurrent = booking.propertyId === state.activeRental.propertyId;
@@ -818,11 +818,11 @@ function openProperty(id) {
         <div>${icon('check-circle')} <span><strong>Rent check:</strong> ${rentDeltaLabel(property)} (${money(property.localityMedian)})</span></div>
         <div>${icon('check-circle')} <span><strong>Municipal badge:</strong> ${property.municipalStatus}</span></div>
         <div>${icon('check-circle')} <span><strong>Risk score:</strong> ${property.risk} / 100 · Owner KYC checked</span></div>
-        <div>${icon('check-circle')} <span><strong>Token policy:</strong> Rs.500 token (no-show: 50% landlord / 50% student refund)</span></div>
+        <div>${icon('check-circle')} <span><strong>Token policy:</strong> Rs 500 token (no-show: 50% landlord / 50% student refund)</span></div>
         <div>${icon('check-circle')} <span><strong>Arrival rule:</strong> Door QR + 15m proximity gate</span></div>
       </div></div>
       ${reviewsBlock(property.id)}
-      <div class="modal-footer"><div><strong>${property.available}</strong><small>Visit token: Rs.500 (fair no-show split)</small></div><div style="display:flex;gap:8px"><button class="btn btn-light" data-action="save" data-id="${property.id}">${icon('heart')} ${saved ? 'Saved' : 'Save'}</button><button class="btn btn-primary" data-action="book-visit" data-id="${property.id}">Book a visit ${icon('arrow')}</button></div></div>
+      <div class="modal-footer"><div><strong>${property.available}</strong><small>Visit token: Rs 500 (fair no-show split)</small></div><div style="display:flex;gap:8px"><button class="btn btn-light" data-action="save" data-id="${property.id}">${icon('heart')} ${saved ? 'Saved' : 'Save'}</button><button class="btn btn-primary" data-action="book-visit" data-id="${property.id}">Book a visit ${icon('arrow')}</button></div></div>
     </div>`);
 }
 
@@ -840,15 +840,15 @@ function openBooking(id) {
   openModal(`
     <button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button>
     <div class="modal-body" style="padding:28px">
-      <span class="eyebrow">Book a protected visit</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">See the room. Keep control.</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0">Choose a slot for ${property.name}. This demo simulates a Rs.500 visit token. If you don't show up, 50% goes to the landlord and 50% is refunded to you.</p>
-      <div class="booking-summary"><div><span>Property</span><strong>${property.name}</strong></div><div><span>Monthly rent</span><strong>${money(property.rent)}</strong></div><div><span>Visit token</span><strong>Rs.500 (50/50 no-show split)</strong></div></div>
+      <span class="eyebrow">Book a protected visit</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">See the room. Keep control.</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0">Choose a slot for ${property.name}. This demo simulates a Rs 500 visit token. If you don't show up, 50% goes to the landlord and 50% is refunded to you.</p>
+      <div class="booking-summary"><div><span>Property</span><strong>${property.name}</strong></div><div><span>Monthly rent</span><strong>${money(property.rent)}</strong></div><div><span>Visit token</span><strong>Rs 500 (50/50 no-show split)</strong></div></div>
       <form data-form="booking" data-id="${id}"><div class="form-grid"><div class="form-field"><label for="visitDate">Visit date</label><input id="visitDate" name="date" type="date" min="2026-12-07" value="2026-12-12" required /></div><div class="form-field"><label for="visitTime">Time slot</label><select id="visitTime" name="time"><option>10:00 AM</option><option>11:00 AM</option><option>12:30 PM</option><option>03:00 PM</option><option>05:30 PM</option></select></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Confirm demo visit ${icon('arrow')}</button></div></form>
     </div>`, true);
 }
 
 function openBookingSuccess(booking) {
   const property = getProperty(booking.propertyId);
-  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:32px;text-align:center"><span class="brand-mark" style="width:54px;height:54px;border-radius:16px;margin:0 auto 16px">${icon('check')}</span><h2 style="font-size:24px;letter-spacing:-.7px;margin:0 0 8px">Your visit is protected.</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 auto 18px;max-width:340px">${property.name}<br />${formatDate(booking.date)} at ${booking.time}</p><div class="booking-summary" style="text-align:left"><div><span>Booking reference</span><strong>${booking.id}</strong></div><div><span>Visit token</span><strong>Rs.500 held (50/50 no-show split)</strong></div><div><span>Next step</span><strong>Door QR + 15m check</strong></div></div><button class="btn btn-primary btn-block" data-action="go-dashboard">Open my dashboard ${icon('arrow')}</button></div>`, true);
+  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:32px;text-align:center"><span class="brand-mark" style="width:54px;height:54px;border-radius:16px;margin:0 auto 16px">${icon('check')}</span><h2 style="font-size:24px;letter-spacing:-.7px;margin:0 0 8px">Your visit is protected.</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 auto 18px;max-width:340px">${property.name}<br />${formatDate(booking.date)} at ${booking.time}</p><div class="booking-summary" style="text-align:left"><div><span>Booking reference</span><strong>${booking.id}</strong></div><div><span>Visit token</span><strong>Rs 500 held (50/50 no-show split)</strong></div><div><span>Next step</span><strong>Door QR + 15m check</strong></div></div><button class="btn btn-primary btn-block" data-action="go-dashboard">Open my dashboard ${icon('arrow')}</button></div>`, true);
 }
 
 function openQR() {
