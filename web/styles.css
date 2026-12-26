@@ -1231,12 +1231,11 @@ svg {
 }
 .protection-checks svg { width: 16px; height: 16px; color: var(--green); margin-top: 2px; }
 .modal-footer {
-  position: sticky;
-  bottom: -26px;
+  position: static;
   background: #ffffff;
   border-top: 1px solid var(--line);
-  margin: 24px -26px -26px;
-  padding: 16px 26px 18px;
+  margin: 24px 0 0;
+  padding: 16px 0 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;

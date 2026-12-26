@@ -694,6 +694,14 @@ function renderRoute() {
   const titles = { home: 'Student stays, minus the risk', listings: 'Find a verified stay', how: 'How protection works', landlords: 'List your property', safety: 'Trust & safety', dashboard: 'Your RentShield dashboard' };
   document.title = `RentShield — ${titles[route] || titles.home}`;
   $('#mainNav').classList.remove('open');
+  if (window.__pendingSafety && route === 'safety') {
+    const t = window.__pendingSafety;
+    setTimeout(() => {
+      const el = document.getElementById('safety-' + t);
+      if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+      window.__pendingSafety = null;
+    }, 60);
+  }
 }
 
 function updateHomeGrid() {
@@ -853,8 +861,13 @@ document.addEventListener('click', (event) => {
   const safetyTarget = actionEl.dataset.safety;
   if (safetyTarget) {
     event.preventDefault();
-    const go = () => { const el = document.getElementById('safety-' + safetyTarget) || document.getElementById('safety-tips'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); };
-    if (currentRoute() !== 'safety') { location.hash = 'safety'; setTimeout(go, 120); } else { go(); }
+    window.__pendingSafety = safetyTarget;
+    const go = () => {
+      const el = document.getElementById('safety-' + safetyTarget);
+      if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+      window.__pendingSafety = null;
+    };
+    if (currentRoute() !== 'safety') { location.hash = 'safety'; setTimeout(go, 220); } else { go(); }
     return;
   }
   const action = actionEl.dataset.action;
