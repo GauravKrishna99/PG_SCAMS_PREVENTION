@@ -853,14 +853,10 @@ function downloadFile(name, content, type = 'text/plain') {
 }
 
 document.addEventListener('click', (event) => {
-  const actionEl = event.target.closest('[data-action]');
-  if (!actionEl) {
-    if (event.target.classList.contains('modal-overlay')) { if (event.target.dataset.locked !== '1') closeModal(); }
-    return;
-  }
-  const safetyTarget = actionEl.dataset.safety;
-  if (safetyTarget) {
+  const safetyEl = event.target.closest('[data-safety]');
+  if (safetyEl) {
     event.preventDefault();
+    const safetyTarget = safetyEl.dataset.safety;
     window.__pendingSafety = safetyTarget;
     const go = () => {
       const el = document.getElementById('safety-' + safetyTarget);
@@ -868,6 +864,11 @@ document.addEventListener('click', (event) => {
       window.__pendingSafety = null;
     };
     if (currentRoute() !== 'safety') { location.hash = 'safety'; setTimeout(go, 220); } else { go(); }
+    return;
+  }
+  const actionEl = event.target.closest('[data-action]');
+  if (!actionEl) {
+    if (event.target.classList.contains('modal-overlay')) { if (event.target.dataset.locked !== '1') closeModal(); }
     return;
   }
   const action = actionEl.dataset.action;
