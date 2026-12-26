@@ -595,9 +595,9 @@ function visitCard(booking = activeBooking()) {
   const day = dateParts[2];
   const month = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(dateParts[1]) - 1];
   const next = state.activeRental.visitVerified
-    ? `<div style="text-align:right"><span class="status-pill" style="margin-bottom:8px;display:inline-flex">Door QR verified ? 11.4m</span><div><button class="btn btn-primary btn-sm" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div></div>`
+    ? `<div style="text-align:right"><span class="status-pill" style="margin-bottom:8px;display:inline-flex">Door QR verified · 11.4m</span><div><button class="btn btn-primary btn-sm" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div></div>`
     : `<button class="btn btn-outline-light btn-sm" data-action="view-qr">View QR pass</button>`;
-  return `<div class="visit-card"><div class="visit-date"><div class="date-tile"><small>${month}</small><strong>${day}</strong></div><div><h3>${activeProperty().name}</h3><p>${booking?.time || '11:00 AM'} ? ${activeProperty().nearby}</p><p style="margin-top:8px;font-size:12px;color:${state.activeRental.visitVerified ? '#b8f0cf' : 'rgba(255,255,255,.72)'};line-height:1.55">${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'Scan the door QR at the property to unlock your Rs 500 visit token outcome.'}</p></div></div>${next}</div>`;
+  return `<div class="visit-card"><div class="visit-date"><div class="date-tile"><small>${month}</small><strong>${day}</strong></div><div><h3>${activeProperty().name}</h3><p>${booking?.time || '11:00 AM'} · ${activeProperty().nearby}</p><p style="margin-top:8px;font-size:12px;color:${state.activeRental.visitVerified ? '#2f7a55' : '#6b7280'};line-height:1.55">${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'Scan the door QR at the property to unlock your Rs 500 visit token outcome.'}</p></div></div>${next}</div>`;
 }
 
 function paymentTimeline() {
@@ -627,7 +627,11 @@ function dashboardVisits() {
 }
 
 function qrPanelContent() {
-  return `${state.activeRental.visitVerified ? '<span class="status-pill">Door QR verified ? 11.4m</span>' : '<span class="status-pill violet">Demo QR preview</span>'}<div class="qr-frame">${qrSvg(activeProperty().id)}</div><h3>Property gate pass</h3><p>${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'In the live app, scanning this at the property door within 15 metres confirms a real visit.'}</p>${state.activeRental.visitVerified ? '<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon("arrow")}</button></div>' : '<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="verify-visit">Simulate door scan</button></div>'}`;
+  const verified = state.activeRental.visitVerified;
+  const nextBtn = verified
+    ? `<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div>`
+    : `<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="verify-visit">Simulate door scan</button></div>`;
+  return `${verified ? '<span class="status-pill">Door QR verified · 11.4m</span>' : '<span class="status-pill violet">Demo QR preview</span>'}<div class="qr-frame">${qrSvg(activeProperty().id)}</div><h3>Property gate pass</h3><p>${verified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'In the live app, scanning this at the property door within 15 metres confirms a real visit.'}</p>${nextBtn}`;
 }
 
 function dashboardPayments() {
