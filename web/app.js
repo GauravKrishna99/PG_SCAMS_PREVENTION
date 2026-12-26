@@ -446,17 +446,16 @@ function analyzeScamMessage(text = '') {
   const t = (text || '').toLowerCase();
   const flags = [];
   const add = (pts, label) => flags.push({ pts, label });
-  if (/(token|advance|pay now|send money|deposit now|book now|gpay|paytm|phonepe|upi)/.test(t) && /(before|now|today|immediately|first|to confirm|lock|hold)/.test(t)) add(30, 'Advance/token payment pressure before visit');
-  else if (/(token|advance|pay now|send money|deposit now)/.test(t)) add(20, 'Advance payment requested');
-  if (/(urgent|hurry|only|last room|few left|many students|others waiting|5 students|10 students|limited)/.test(t)) add(15, 'Artificial urgency / scarcity pressure');
-  if (/(no visit|without visit|don't visit|do not visit|no need to visit|direct booking)/.test(t)) add(20, 'Asks to pay/book without visiting');
-  if (/(send screenshot|personal number|whatsapp only|dm only|outside platform)/.test(t)) add(10, 'Pushes off-platform/unverifiable payment');
-  if (/(too cheap|very cheap|half price|below market|discount|80% off|50% off)/.test(t)) add(10, 'Too-good-to-be-true pricing claim');
-  if (/(otp|aadhaar photo|aadhar photo|card number|cvv|pin)/.test(t)) add(15, 'Sensitive info/OTP requested');
-  if (/(refundable.*no receipt|cash only|no receipt)/.test(t)) add(10, 'No receipt / weak payment trail');
+  if (/\b(token|advance|booking amount|deposit first|pay first|lock (the )?room|pay now|send money|book now)\b/i.test(t)) add(25, 'Advance token/payment demand');
+  if (/\b(urgent|hurry|today only|last (bed|room)|others waiting|will be gone|few left|limited)\b/i.test(t)) add(20, 'Artificial urgency / pressure');
+  if (/\b(no visit|without visit|visit after|after payment|do not visit|don't visit|no need to visit|out of station|direct booking)\b/i.test(t)) add(25, 'Asks to pay/book without a physical visit');
+  if (/\b(gpay|google pay|phonepe|paytm|upi|qr code|send screenshot)\b/i.test(t)) add(15, 'Off-platform / direct UPI payment');
+  if (/\b(all inclusive|free food|ac \+ wifi|50% off|half price|no brokerage|zero deposit|too cheap|very cheap|below market)\b/i.test(t)) add(15, 'Too-good-to-be-true pricing/perks claim');
+  if (/\b(otp|aadhaar photo|aadhar photo|card number|cvv|pin)\b/i.test(t)) add(15, 'Sensitive info/OTP requested');
+  if (/\b(cash only|no receipt|refundable.*no receipt)\b/i.test(t)) add(10, 'No receipt / weak payment trail');
   const score = Math.min(100, flags.reduce((n,f)=>n+f.pts,0));
-  const level = score >= 60 ? 'High risk' : score >= 30 ? 'Medium risk' : 'Low risk';
-  const color = score >= 60 ? '#d45a4a' : score >= 30 ? '#c27a12' : '#3e8b5a';
+  const level = score >= 60 ? 'High Risk' : score >= 25 ? 'Medium Risk' : 'Low Risk';
+  const color = score >= 60 ? '#d45a4a' : score >= 25 ? '#c27a12' : '#3e8b5a';
   return { score, level, color, flags };
 }
 
@@ -469,12 +468,10 @@ function renderScamResult(text) {
     <span class="eyebrow">Result</span>
     <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
       <div style="width:54px;height:54px;border-radius:14px;background:${r.color}1a;color:${r.color};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px">${r.score}</div>
-      <div><h3 style="margin:0 0 4px">${r.level}</h3><p style="margin:0;color:var(--muted);font-size:12px">Rule-based check (demo). Not legal/financial advice.</p></div>
+      <div><h3 style="margin:0 0 4px">${r.level} <span style="color:var(--muted);font-weight:700;font-size:13px">(${r.score}/100)</span></h3><p style="margin:0;color:var(--muted);font-size:12px">Rule-based check (demo). Not legal/financial advice.</p></div>
     </div>
     ${flags}
-    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-light btn-sm" data-action="go-recovery">Open Recovery Kit</button>
-    </div>`;
+    ${r.score >= 25 ? `<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-light btn-sm" data-action="go-recovery">Already paid? Open 1930 Recovery Kit</button></div>` : ''}`;
 }
 
 function parseRecoverySms(text = '') {
@@ -933,7 +930,7 @@ document.addEventListener('click', (event) => {
   }
   const action = actionEl.dataset.action;
   if (action === 'check-scam-message') { const t = document.getElementById('scamMessage'); renderScamResult(t ? t.value : ''); }
-  if (action === 'fill-scam-sample') { const t = document.getElementById('scamMessage'); if (t) { t.value = 'Hi, room available near campus. Pay Rs 2000 token now to lock it, 5 other students waiting. No visit needed, I will send location after payment.'; renderScamResult(t.value); } }
+  if (action === 'fill-scam-sample') { const t = document.getElementById('scamMessage'); if (t) { t.value = 'Urgent! Single AC room near campus Rs 4500 all inclusive. Owner out of station, no visit before booking. Pay Rs 2000 token on GPay now, 3 students waiting.'; renderScamResult(t.value); } }
   if (action === 'go-recovery') { state.dashTab = 'recovery'; if (currentRoute()==='dashboard') { renderRoute(); window.scrollTo({top:0,behavior:'smooth'}); } else { location.hash = 'dashboard'; } }
   if (action === 'toggle-menu') $('#mainNav').classList.toggle('open');
   if (action === 'close-modal') { const ov = document.querySelector('.modal-overlay'); if (ov && ov.dataset.locked === '1') return; closeModal(); }
