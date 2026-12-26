@@ -672,8 +672,9 @@ function requireAuth() {
 
 function syncHeaderAvatar() {
   const u = getUser();
-  const el = document.getElementById('headerAvatar');
-  if (el) el.textContent = u ? initials(u.name) : 'U';
+  const name = u ? initials(u.name) : 'U';
+  const el = document.getElementById('headerAvatar') || document.querySelector('.header-actions .avatar[data-action="open-profile"]');
+  if (el) el.textContent = name;
 }
 function renderRoute() {
   const route = currentRoute();
