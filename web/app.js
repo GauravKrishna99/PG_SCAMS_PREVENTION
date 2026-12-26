@@ -103,6 +103,7 @@ const defaultState = {
   disputes: [{ id: 'DSP-1092', propertyId: 'rs-102', issue: 'Deposit not reflected', status: 'Under review', created: '05 Dec 2026' }],
   reports: [],
   reviews: [],
+  landlordProfiles: [],
   homeFilter: 'all',
   listings: { query: '', budget: 'any', gender: 'any', sort: 'recommended', chip: 'all' },
   journeyStep: 0,
@@ -120,7 +121,8 @@ function loadState() {
       activeRental: { ...defaultState.activeRental, ...(stored.activeRental || {}) },
       listings: { ...defaultState.listings, ...(stored.listings || {}) },
       bookings: Array.isArray(stored.bookings) && stored.bookings.length ? stored.bookings : clone(defaultState.bookings),
-      reviews: Array.isArray(stored.reviews) ? stored.reviews : []
+      reviews: Array.isArray(stored.reviews) ? stored.reviews : [],
+      landlordProfiles: Array.isArray(stored.landlordProfiles) ? stored.landlordProfiles : []
     };
   } catch {
     return clone(defaultState);
@@ -388,8 +390,9 @@ function renderLandlords() {
   return `
     <section class="landlord-hero"><div class="landlord-hero-inner">
       <div><span class="eyebrow">For genuine property owners</span><h1>Good properties deserve <span>verified demand.</span></h1><p>Join a trust-first student housing network. Show your paperwork once, cut no-shows with a fair token policy (no-show split: 50% landlord / 50% student), and build a professional rental record with every tenant.</p><div class="role-list"><div>${icon('check-circle')} Verification badge that means something</div><div>${icon('check-circle')} Fewer no-shows (fair 50/50 token split)</div><div>${icon('check-circle')} Documented terms and payment checkpoints</div></div></div>
-      <div class="landlord-form-card"><h3>Start your property profile</h3><p>This demo form shows the onboarding concept. No data is sent.</p><form data-form="landlord"><div class="form-grid"><div class="form-field full"><label for="ownerName">Your name</label><input id="ownerName" name="name" placeholder="e.g. Rohit Malhotra" required /></div><div class="form-field full"><label for="propertyName">Property name</label><input id="propertyName" name="property" placeholder="e.g. Maple Residency" required /></div><div class="form-field"><label for="ownerPhone">Mobile number</label><input id="ownerPhone" name="phone" type="tel" placeholder="98765 43210" required /></div><div class="form-field"><label for="propertyCity">City</label><select id="propertyCity" name="city"><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Mumbai</option></select></div><div class="form-field full"><label for="propertyAddress">Property address</label><input id="propertyAddress" name="address" placeholder="Building, street and locality" required /></div><div class="form-field"><label for="propertyType">Property type</label><select id="propertyType" name="type"><option>PG</option><option>Co-living</option><option>Residence</option><option>Independent floor</option></select></div><div class="form-field"><label for="propertyRent">Monthly rent (₹)</label><input id="propertyRent" name="rent" type="number" min="3000" placeholder="9500" required /></div></div><button class="btn btn-primary btn-block" style="margin-top:16px" type="submit">Create demo property profile ${icon('arrow')}</button></form></div>
+      <div class="landlord-form-card"><h3>Start your property profile</h3><p>Submit your details to create a landlord profile for review.</p><form data-form="landlord"><div class="form-grid"><div class="form-field full"><label for="ownerName">Your name</label><input id="ownerName" name="name" placeholder="e.g. Rohit Malhotra" required /></div><div class="form-field full"><label for="propertyName">Property name</label><input id="propertyName" name="property" placeholder="e.g. Maple Residency" required /></div><div class="form-field"><label for="ownerPhone">Mobile number</label><input id="ownerPhone" name="phone" type="tel" placeholder="98765 43210" required /></div><div class="form-field"><label for="propertyCity">City</label><select id="propertyCity" name="city"><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Mumbai</option></select></div><div class="form-field full"><label for="propertyAddress">Property address</label><input id="propertyAddress" name="address" placeholder="Building, street and locality" required /></div><div class="form-field"><label for="propertyType">Property type</label><select id="propertyType" name="type"><option>PG</option><option>Co-living</option><option>Residence</option><option>Independent floor</option></select></div><div class="form-field"><label for="propertyRent">Monthly rent (₹)</label><input id="propertyRent" name="rent" type="number" min="3000" placeholder="9500" required /></div></div><button class="btn btn-primary btn-block" style="margin-top:16px" type="submit">Create demo property profile ${icon('arrow')}</button></form></div>
     </div></section>
+    ${state.landlordProfiles.length ? `<section class="section soft-section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Your profiles</span><h2>Submitted property profiles</h2></div></div><div class="detail-grid">${state.landlordProfiles.map(p => `<article class="detail-card"><span class="num">${icon('building')}</span><h3>${esc(p.property)}</h3><p><strong>${esc(p.owner)}</strong> ? ${esc(p.city)} ? ${esc(p.type)}<br/>Rs.${esc(p.rent)}/month ? ${esc(p.address)}</p><p style="margin-top:8px"><span class="status-pill amber">${esc(p.status)}</span> <span style="color:var(--muted);font-size:12px">${esc(p.created)}</span></p></article>`).join('')}</div></div></section>` : ''}
     <section class="section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Why list with RentShield</span><h2>Professional trust, without the friction.</h2></div></div><div class="landlord-benefits"><article class="benefit-card">${icon('shield')}<h3>Verification that builds confidence</h3><p>Ownership documents, photo pHash consistency, and property details are reviewed before a verified badge is shown.</p></article><article class="benefit-card">${icon('calendar')}<h3>Intent-led visit bookings</h3><p>Structured slots and a ₹500 pre-auth visit token help reduce no-shows and filter out casual enquiries.</p></article><article class="benefit-card">${icon('wallet')}<h3>Cleaner payment checkpoints</h3><p>The proposed escrow flow makes expectations clear for both owner and tenant before move-in.</p></article></div></div></section>`;
 }
 
@@ -955,8 +958,24 @@ document.addEventListener('submit', (event) => {
     openBookingSuccess(booking);
   }
   if (type === 'landlord') {
+    const u = getUser() || {};
+    const profile = {
+      id: `LP-${Math.floor(1000 + Math.random()*9000)}`,
+      owner: String(data.get('name')||'').trim(),
+      property: String(data.get('property')||'').trim(),
+      phone: String(data.get('phone')||'').trim(),
+      city: String(data.get('city')||'').trim(),
+      address: String(data.get('address')||'').trim(),
+      type: String(data.get('type')||'').trim(),
+      rent: String(data.get('rent')||'').trim(),
+      status: 'Pending verification',
+      created: new Date().toISOString().slice(0,10)
+    };
+    state.landlordProfiles.unshift(profile);
+    persist();
+    supabaseInsert('landlord_profiles', { profile_id: profile.id, owner_name: profile.owner, property_name: profile.property, phone: profile.phone, city: profile.city, address: profile.address, property_type: profile.type, monthly_rent: profile.rent, status: profile.status, user_phone: u.phone || null });
     form.reset();
-    toast('Demo property profile created. No data was sent.');
+    openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><span class="brand-mark" style="width:52px;height:52px;margin-bottom:14px">${icon('check')}</span><h2 style="font-size:24px;letter-spacing:-.7px;margin:0 0 8px">Profile submitted.</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 16px">Your landlord profile was saved for review. We will verify details before listing goes live.</p><div class="booking-summary"><div><span>Profile ID</span><strong>${esc(profile.id)}</strong></div><div><span>Property</span><strong>${esc(profile.property)}</strong></div><div><span>Owner</span><strong>${esc(profile.owner)}</strong></div><div><span>City / Type</span><strong>${esc(profile.city)} / ${esc(profile.type)}</strong></div><div><span>Rent</span><strong>Rs.${esc(profile.rent)}/month</strong></div><div><span>Status</span><strong style="color:#c27a12">${esc(profile.status)}</strong></div></div><button class="btn btn-primary btn-block" data-action="close-modal">Done</button></div>`, true);
   }
   if (type === 'report') {
     const u = getUser() || {};
