@@ -102,7 +102,7 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 
 const defaultState = {
   saved: ['rs-101', 'rs-104'],
-  bookings: [{ id: 'VIS-2048', propertyId: 'rs-102', date: '2026-12-12', time: '11:00 AM', status: 'Visit scheduled', proximity: null }],
+  bookings: [{ id: 'VIS-2048', propertyId: 'rs-102', date: daysFromNowISO(2), time: '11:00 AM', status: 'Visit scheduled', proximity: null }],
   activeRental: { propertyId: 'rs-102', visitVerified: false, escrowReleased: false },
   disputes: [],
   reports: [],
@@ -447,13 +447,20 @@ function analyzeScamMessage(text = '') {
   const t = (text || '').toLowerCase();
   const flags = [];
   const add = (pts, label) => flags.push({ pts, label });
-  if (/\b(token|advance|booking amount|deposit first|pay first|lock (the )?room|pay now|send money|book now)\b/i.test(t)) add(25, 'Advance token/payment demand');
-  if (/\b(urgent|hurry|today only|last (bed|room)|others waiting|will be gone|few left|limited)\b/i.test(t)) add(20, 'Artificial urgency / pressure');
-  if (/\b(no visit|without visit|visit after|after payment|do not visit|don't visit|no need to visit|out of station|direct booking)\b/i.test(t)) add(25, 'Asks to pay/book without a physical visit');
-  if (/\b(gpay|google pay|phonepe|paytm|upi|qr code|send screenshot)\b/i.test(t)) add(15, 'Off-platform / direct UPI payment');
-  if (/\b(all inclusive|free food|ac \+ wifi|50% off|half price|no brokerage|zero deposit|too cheap|very cheap|below market)\b/i.test(t)) add(15, 'Too-good-to-be-true pricing/perks claim');
-  if (/\b(otp|aadhaar photo|aadhar photo|card number|cvv|pin)\b/i.test(t)) add(15, 'Sensitive info/OTP requested');
-  if (/\b(cash only|no receipt|refundable.*no receipt)\b/i.test(t)) add(10, 'No receipt / weak payment trail');
+  const neg = (re) => {
+    const m = re.exec(t);
+    if (!m) return false;
+    const before = t.slice(Math.max(0, m.index - 30), m.index);
+    return !/\b(no|not|never|don't|dont|do not|without|avoid|skip)\b/.test(before);
+  };
+  const has = (re) => re.test(t);
+  if (neg(/\b(token|advance|booking amount|deposit first|pay first|lock (the )?room|pay now|send money|send\s*rs\.?\s*\d+|send\s*\d+|book now|security deposit|deposit)\b/i)) add(25, 'Advance token/payment demand');
+  if (has(/\b(urgent|hurry|today only|last (bed|room)|others waiting|will be gone|few left|limited|jaldi|turant|abhi|fast)\b/i)) add(20, 'Artificial urgency / pressure');
+  if (has(/\b(no visit|without visit|visit after|after payment|do not visit|don't visit|no need to visit|out of station|direct booking|courier (the )?keys|keys will be|i will courier|army|military|posted outside)\b/i)) add(25, 'Asks to pay/book without a physical visit');
+  if (has(/\b(gpay|google pay|phonepe|paytm|upi|qr code|send screenshot|bhejo|paise bhejo|paisa)\b/i)) add(15, 'Off-platform / direct UPI/payment request');
+  if (has(/\b(all inclusive|free food|ac \+ wifi|50% off|half price|no brokerage|zero deposit|too cheap|very cheap|below market)\b/i)) add(15, 'Too-good-to-be-true pricing/perks claim');
+  if (neg(/\b(otp|aadhaar photo|aadhar photo|card number|cvv|pin)\b/i)) add(15, 'Sensitive info/OTP requested');
+  if (has(/\b(cash only|no receipt|refundable.*no receipt)\b/i)) add(10, 'No receipt / weak payment trail');
   const score = Math.min(100, flags.reduce((n,f)=>n+f.pts,0));
   const level = score >= 60 ? 'High Risk' : score >= 25 ? 'Medium Risk' : 'Low Risk';
   const color = score >= 60 ? '#d45a4a' : score >= 25 ? '#c27a12' : '#3e8b5a';
@@ -523,7 +530,7 @@ function renderDashboard() {
       <aside class="dash-sidebar">
         <div class="dash-user"><button class="avatar" data-action="open-profile">${esc(initials((getUser()||{}).name||'U'))}</button><div><strong>${esc((getUser()||{}).name||'Guest')}</strong><span>${esc((getUser()||{}).college||'Student')}</span></div></div>
         <nav class="dash-nav">${tabs.map(([key, iconName, label]) => `<button class="${state.dashTab === key ? 'active' : ''}" data-action="dash-tab" data-tab="${key}">${icon(iconName)} ${label}${key === 'disputes' && state.disputes.length ? `<span class="badge-count">${state.disputes.length}</span>` : ''}</button>`).join('')}</nav>
-        <div class="demo-note"><strong>Demo workspace</strong><br />Actions update this browser only. No real payments or 1930 submissions are made.</div>
+        <div class="demo-note"><strong>Demo workspace</strong><br />Actions are saved in this browser and to a demo database for this prototype. No real payments or 1930 submissions are made.</div>
       </aside>
       <div class="dash-main">
         <div class="dash-heading"><div><h1>${dashboardTitle()}</h1><p>${dashboardSubtitle()}</p></div><span class="demo-pill"><span></span> Live prototype</span></div>
@@ -567,7 +574,7 @@ function statCards() {
   return `<div class="stats-grid">
     <article class="stat-card"><div class="stat-card-top"><span>Active protection</span>${icon('shield')}</div><strong>${dashProgress()}%</strong><small>${state.activeRental.escrowReleased ? 'Journey complete' : state.activeRental.visitVerified ? 'Visit verified' : 'Visit pending'}</small></article>
     <article class="stat-card"><div class="stat-card-top"><span>Saved homes</span>${icon('heart')}</div><strong>${state.saved.length}</strong><small>Ready to compare</small></article>
-    <article class="stat-card"><div class="stat-card-top"><span>Scheduled visits</span>${icon('calendar')}</div><strong>${state.bookings.length}</strong><small>${state.activeRental.visitVerified ? 'Active visit verified' : formatDate(activeBooking()?.date || '2026-12-12')}</small></article>
+    <article class="stat-card"><div class="stat-card-top"><span>Scheduled visits</span>${icon('calendar')}</div><strong>${state.bookings.length}</strong><small>${state.activeRental.visitVerified ? 'Active visit verified' : formatDate(activeBooking()?.date || daysFromNowISO(2))}</small></article>
     <article class="stat-card"><div class="stat-card-top"><span>Protected amount</span>${icon('wallet')}</div><strong>${money(activeProperty().deposit)}</strong><small>${state.activeRental.escrowReleased ? 'Released after checks' : 'Held in demo escrow'}</small></article>
   </div>`;
 }
@@ -584,14 +591,14 @@ function dashboardOverview() {
       <article class="panel"><div class="panel-heading"><h2>Payment timeline</h2><button data-action="dash-tab" data-tab="payments">Details ${icon('arrow')}</button></div>${paymentTimeline()}</article>
       <article class="panel"><div class="panel-heading"><h2>Recent activity</h2></div><div class="activity-list">
         <div class="activity-item"><span class="activity-dot">${icon('check')}</span><div><strong>Listing Shield screened</strong><small>${property.pHashCheck} · Risk ${property.risk}/100</small></div></div>
-        <div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking?.id || 'VIS-2048'})</strong><small>${formatDate(booking?.date || '2026-12-12')} · ${booking?.time || '11:00 AM'}</small></div></div>
+        <div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking?.id || 'VIS-2048'})</strong><small>${formatDate(booking?.date || daysFromNowISO(2))} · ${booking?.time || '11:00 AM'}</small></div></div>
         <div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m away)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
       </div></article>
     </div>`;
 }
 
 function visitCard(booking = activeBooking()) {
-  const dateParts = (booking?.date || '2026-12-12').split('-');
+  const dateParts = (booking?.date || daysFromNowISO(2)).split('-');
   const day = dateParts[2];
   const month = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(dateParts[1]) - 1];
   const next = state.activeRental.visitVerified
@@ -725,7 +732,7 @@ function openSignIn(force=true) {
         <button class="btn btn-primary btn-block" type="submit">Continue <svg><use href="#i-arrow"/></svg></button>
       </div>
       ${force ? '' : '<button class="btn btn-light btn-block" type="button" data-action="continue-guest" style="margin-top:10px">Browse as guest</button>'}
-      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Demo: sign-in saves your details for bookings and dashboard.</p>
+      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0;text-align:center">Demo notice: your name/phone (and reports/bookings you submit) are saved to this browser and a demo database for tracking. Don?t enter real payment details.</p>
     </form>
   </div>`, true);
   const overlay = document.querySelector('.modal-overlay');
@@ -850,7 +857,7 @@ function openBooking(id) {
     <div class="modal-body" style="padding:28px">
       <span class="eyebrow">Book a protected visit</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">See the room. Keep control.</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0">Choose a slot for ${property.name}. This demo simulates a Rs 500 visit token. If you don't show up, 50% goes to the landlord and 50% is refunded to you.</p>
       <div class="booking-summary"><div><span>Property</span><strong>${property.name}</strong></div><div><span>Monthly rent</span><strong>${money(property.rent)}</strong></div><div><span>Visit token</span><strong>Rs 500 (50/50 no-show split)</strong></div></div>
-      <form data-form="booking" data-id="${id}"><div class="form-grid"><div class="form-field"><label for="visitDate">Visit date</label><input id="visitDate" name="date" type="date" min="2026-12-07" value="2026-12-12" required /></div><div class="form-field"><label for="visitTime">Time slot</label><select id="visitTime" name="time"><option>10:00 AM</option><option>11:00 AM</option><option>12:30 PM</option><option>03:00 PM</option><option>05:30 PM</option></select></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Confirm demo visit ${icon('arrow')}</button></div></form>
+      <form data-form="booking" data-id="${id}"><div class="form-grid"><div class="form-field"><label for="visitDate">Visit date</label><input id="visitDate" name="date" type="date" min="${todayISO()}" value="${daysFromNowISO(2)}" required /></div><div class="form-field"><label for="visitTime">Time slot</label><select id="visitTime" name="time"><option>10:00 AM</option><option>11:00 AM</option><option>12:30 PM</option><option>03:00 PM</option><option>05:30 PM</option></select></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Confirm demo visit ${icon('arrow')}</button></div></form>
     </div>`, true);
 }
 
@@ -880,11 +887,11 @@ function qrSvg(seed) {
 }
 
 function openReport() {
-  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><span class="eyebrow">Trust & safety</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">Report a suspicious listing</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px">Tell us what looked wrong. This demo stores the report only in your browser.</p><form data-form="report"><div class="form-grid"><div class="form-field full"><label for="reportProperty">Property</label><select id="reportProperty" name="property">${properties.map((property) => `<option value="${property.id}">${property.name}</option>`).join('')}</select></div><div class="form-field full"><label for="reportIssue">What happened?</label><select id="reportIssue" name="issue"><option>Advance payment requested</option><option>Photos look reused</option><option>Address does not match</option><option>Ownership seems unclear</option><option>Other concern</option></select></div><div class="form-field full"><label for="reportDetails">Details</label><textarea id="reportDetails" name="details" placeholder="Share what you saw, when it happened, and any reference numbers." required></textarea></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Submit demo report ${icon('arrow')}</button></div></form></div>`, true);
+  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><span class="eyebrow">Trust & safety</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">Report a suspicious listing</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px">Tell us what looked wrong. Your report is saved for review in this demo (browser + demo database).</p><form data-form="report"><div class="form-grid"><div class="form-field full"><label for="reportProperty">Property</label><select id="reportProperty" name="property">${properties.map((property) => `<option value="${property.id}">${property.name}</option>`).join('')}</select></div><div class="form-field full"><label for="reportIssue">What happened?</label><select id="reportIssue" name="issue"><option>Advance payment requested</option><option>Photos look reused</option><option>Address does not match</option><option>Ownership seems unclear</option><option>Other concern</option></select></div><div class="form-field full"><label for="reportDetails">Details</label><textarea id="reportDetails" name="details" placeholder="Share what you saw, when it happened, and any reference numbers." required></textarea></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Submit demo report ${icon('arrow')}</button></div></form></div>`, true);
 }
 
 function openDispute() {
-  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><span class="eyebrow">Dispute centre</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">Create a structured case</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px">Capture the issue while the details are fresh. This demo adds a case to your local dispute ledger.</p><form data-form="dispute"><div class="form-grid"><div class="form-field full"><label for="disputeProperty">Property</label><select id="disputeProperty" name="property">${properties.map((property) => `<option value="${property.id}" ${property.id === state.activeRental.propertyId ? 'selected' : ''}>${property.name}</option>`).join('')}</select></div><div class="form-field full"><label for="disputeIssue">Issue</label><select id="disputeIssue" name="issue"><option>Deposit not reflected</option><option>Room differs from listing</option><option>Owner requested direct payment</option><option>Refund not received</option><option>Other rental issue</option></select></div><div class="form-field full"><label for="disputeDetails">What should we know?</label><textarea id="disputeDetails" name="details" placeholder="Include dates, amounts, UTR references, and what was agreed." required></textarea></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Create demo case ${icon('arrow')}</button></div></form></div>`, true);
+  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><span class="eyebrow">Dispute centre</span><h2 style="font-size:24px;letter-spacing:-.8px;margin:10px 0 8px">Create a structured case</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px">Capture the issue while the details are fresh. Your case is saved for this demo (browser + demo database).</p><form data-form="dispute"><div class="form-grid"><div class="form-field full"><label for="disputeProperty">Property</label><select id="disputeProperty" name="property">${properties.map((property) => `<option value="${property.id}" ${property.id === state.activeRental.propertyId ? 'selected' : ''}>${property.name}</option>`).join('')}</select></div><div class="form-field full"><label for="disputeIssue">Issue</label><select id="disputeIssue" name="issue"><option>Deposit not reflected</option><option>Room differs from listing</option><option>Owner requested direct payment</option><option>Refund not received</option><option>Other rental issue</option></select></div><div class="form-field full"><label for="disputeDetails">What should we know?</label><textarea id="disputeDetails" name="details" placeholder="Include dates, amounts, UTR references, and what was agreed." required></textarea></div></div><div class="form-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-primary" type="submit">Create demo case ${icon('arrow')}</button></div></form></div>`, true);
 }
 
 function openReleaseConfirm() {
@@ -1023,7 +1030,7 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'download-pass') {
     const property = activeProperty();
-    downloadFile(`RentShield-${property.id}-gate-pass.txt`, `RENTSHIELD DEMO GATE PASS\n\nProperty: ${property.name}\nAddress: ${property.location}\nBooking: ${activeBooking()?.id || 'VIS-2048'}\nVisit: ${formatDate(activeBooking()?.date || '2026-12-12')} at ${activeBooking()?.time || '11:00 AM'}\nStatus: ${state.activeRental.visitVerified ? 'Verified (11.4m proximity)' : 'Scheduled'}\n\nThis is a prototype document. No real verification or payment has occurred.\n`);
+    downloadFile(`RentShield-${property.id}-gate-pass.txt`, `RENTSHIELD DEMO GATE PASS\n\nProperty: ${property.name}\nAddress: ${property.location}\nBooking: ${activeBooking()?.id || 'VIS-2048'}\nVisit: ${formatDate(activeBooking()?.date || daysFromNowISO(2))} at ${activeBooking()?.time || '11:00 AM'}\nStatus: ${state.activeRental.visitVerified ? 'Verified (11.4m proximity)' : 'Scheduled'}\n\nThis is a prototype document. No real verification or payment has occurred.\n`);
     toast('Demo gate pass downloaded.');
   }
   if (action === 'download-ledger') {
