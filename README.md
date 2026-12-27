@@ -46,7 +46,7 @@ This is a static prototype. Listings, risk scores, QR checks, escrow, and verifi
 
 ## Team and what's next
 
-**Team:** <!-- Add team member names here -->
+**Team:** Chetna (Team Lead), Gaurav, Jivisha Sharma, Shaurya Jain
 
 **What's next**
 - Real owner/property verification (documents, KYC, on-ground checks)
