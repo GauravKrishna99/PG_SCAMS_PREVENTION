@@ -911,6 +911,10 @@ function openResetConfirm() {
   openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><h2 style="font-size:23px;letter-spacing:-.7px;margin:0 0 8px">Reset the demo?</h2><p style="color:var(--muted);font-size:13px;line-height:1.65;margin:0">This clears saved homes, demo bookings, disputes, and verification progress stored in this browser.</p><div class="form-actions"><button class="btn btn-light" data-action="close-modal">Cancel</button><button class="btn btn-danger" data-action="confirm-reset">Reset demo</button></div></div>`, true);
 }
 
+function openGuestProfile() {
+  openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><span class="avatar" style="width:54px;height:54px;font-size:16px">G</span><div><h2 style="font-size:20px;margin:0 0 3px;letter-spacing:-.5px">Guest mode</h2><p style="color:var(--muted);font-size:12px;margin:0">Sign in to save bookings, reports, and your dashboard.</p></div></div><div class="form-actions"><button class="btn btn-primary" data-action="open-signin">Sign in</button><button class="btn btn-light" data-action="close-modal">Keep browsing</button></div></div>`, true);
+}
+
 function openProfile() {
   const u = getUser() || { name: 'Guest', phone: '', college: '' };
   openModal(`<button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button><div class="modal-body" style="padding:28px"><div style="display:flex;align-items:center;gap:14px;margin-bottom:20px"><span class="avatar" style="width:54px;height:54px;font-size:16px">${esc(initials(u.name))}</span><div><h2 style="font-size:20px;margin:0 0 3px;letter-spacing:-.5px">${esc(u.name)}</h2><p style="color:var(--muted);font-size:12px;margin:0">${esc(u.phone)}${u.college ? ' | ' + esc(u.college) : ''}</p></div></div><div class="booking-summary"><div><span>Saved homes</span><strong>${state.saved.length}</strong></div><div><span>Demo bookings</span><strong>${state.bookings.length}</strong></div><div><span>Protection status</span><strong>${dashProgress()}%</strong></div></div><div class="form-actions" style="margin-top:14px"><button class="btn btn-light" data-action="reset-demo">Reset demo data</button><button class="btn btn-danger" data-action="logout">Log out</button></div></div>`, true);
@@ -958,7 +962,9 @@ document.addEventListener('click', (event) => {
   if (action === 'toggle-menu') $('#mainNav').classList.toggle('open');
   if (action === 'close-modal') { const ov = document.querySelector('.modal-overlay'); if (ov && ov.dataset.locked === '1') return; closeModal(); }
   if (action === 'continue-guest') { setGuest(); const ov=document.querySelector('.modal-overlay'); if(ov) ov.dataset.locked='0'; closeModal(); toast('Browsing as guest. Sign in when you want to book.'); }
+  if (action === 'open-signin') { closeModal(); openSignIn(false); return; }
   if (action === 'logout') { clearUser(); clearGuest(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
+  if (action === 'open-profile' && !getUser()) { openGuestProfile(); return; }
   const needsAuth = ['book-visit','open-profile','go-dashboard','view-qr','report-listing','new-dispute','verify-visit','release-escrow','confirm-release'].includes(action);
   if (needsAuth && !getUser()) { openSignIn(false); toast('Please sign in to continue.'); return; }
   if (action === 'save') {
