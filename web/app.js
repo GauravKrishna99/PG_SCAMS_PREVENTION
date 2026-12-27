@@ -495,7 +495,7 @@ function renderScamResult(text) {
 
 function parseRecoverySms(text = '') {
   const utrMatch = text.match(/(?:utr|ref(?:\s*no)?|upi\s*ref(?:\s*no)?|txn(?:\s*id)?|rrn)[^0-9]{0,12}(\d{12})/i) || text.match(/\b(\d{12})\b/);
-  const amountMatch = text.match(/(?:rs\.?|inr|Rs )\s*([\d,]+(?:\.\d{1,2})?)/i);
+  const amountMatch = text.match(/(?:\u20b9|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/i);
   const vpaMatch = text.match(/\b([a-z0-9._-]+@[a-z0-9]+)\b/i);
   const dateMatch = text.match(/\b(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i);
   return {
