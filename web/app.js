@@ -963,7 +963,7 @@ document.addEventListener('click', (event) => {
   if (action === 'close-modal') { const ov = document.querySelector('.modal-overlay'); if (ov && ov.dataset.locked === '1') return; closeModal(); }
   if (action === 'continue-guest') { setGuest(); const ov=document.querySelector('.modal-overlay'); if(ov) ov.dataset.locked='0'; closeModal(); toast('Browsing as guest. Sign in when you want to book.'); }
   if (action === 'open-signin') { closeModal(); openSignIn(false); return; }
-  if (action === 'logout') { clearUser(); clearGuest(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
+  if (action === 'logout') { clearUser(); clearGuest(); state = clone(defaultState); persist(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
   if (action === 'open-profile' && !getUser()) { openGuestProfile(); return; }
   const needsAuth = ['book-visit','open-profile','go-dashboard','view-qr','report-listing','new-dispute','verify-visit','release-escrow','confirm-release'].includes(action);
   if (needsAuth && !getUser()) { openSignIn(false); toast('Please sign in to continue.'); return; }
@@ -1149,6 +1149,8 @@ document.addEventListener('submit', (event) => {
     const phone = (document.getElementById('signPhone').value || '').trim();
     const college = (document.getElementById('signCollege').value || '').trim();
     if (!name || !/^[0-9]{10}$/.test(phone)) { toast('Enter a valid name and 10-digit number.'); return; }
+    const prev = getUser();
+    if (prev && prev.phone !== phone) { state = clone(defaultState); persist(); }
     saveUser({ name, phone, college });
     const ov = document.querySelector('.modal-overlay'); if (ov) ov.dataset.locked = '0';
     closeModal();
