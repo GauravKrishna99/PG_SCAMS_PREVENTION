@@ -573,6 +573,7 @@ function dashboardSubtitle() {
 }
 
 function dashboardContent() {
+  if (!state.bookings.length && !['visits','disputes','recovery'].includes(state.dashTab)) return '<div class="empty-state">' + icon('home') + '<h3>No rental yet.</h3><p>Book a visit from <a href="#listings">Find a stay</a> to see it here.</p></div>';
   if (state.dashTab === 'rentals') return dashboardRentals();
   if (state.dashTab === 'visits') return dashboardVisits();
   if (state.dashTab === 'payments') return dashboardPayments();
@@ -602,7 +603,7 @@ function dashboardOverview() {
       <article class="panel"><div class="panel-heading"><h2>Payment timeline</h2><button data-action="dash-tab" data-tab="payments">Details ${icon('arrow')}</button></div>${paymentTimeline()}</article>
       <article class="panel"><div class="panel-heading"><h2>Recent activity</h2></div><div class="activity-list">
         <div class="activity-item"><span class="activity-dot">${icon('check')}</span><div><strong>Listing Shield screened</strong><small>${property.pHashCheck} · Risk ${property.risk}/100</small></div></div>
-            ${booking ? `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking.id})</strong><small>${formatDate(booking.date || daysFromNowISO(2))} ? ${booking.time || '11:00 AM'}</small></div></div>` : `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>No visit booked yet</strong><small>Book a visit to start your protection trail.</small></div></div>`}
+            ${booking ? `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking.id})</strong><small>${formatDate(booking.date || daysFromNowISO(2))} &middot; ${booking.time || '11:00 AM'}</small></div></div>` : `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>No visit booked yet</strong><small>Book a visit to start your protection trail.</small></div></div>`}
 <div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m away)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
       </div></article>
     </div>`;
@@ -641,7 +642,7 @@ function dashboardVisits() {
       const prop = getProperty(booking.propertyId);
       const isCurrent = booking.propertyId === state.activeRental.propertyId;
       const isVerified = isCurrent ? state.activeRental.visitVerified : booking.status === 'Verified';
-      return `<tr><td><div class="table-property"><img src="${prop.image}" alt="" /><div><strong>${prop.name}</strong><small>${booking.id} ? ${booking.time}</small></div></div></td><td>${formatDate(booking.date)}</td><td><span class="status-pill ${isVerified ? '' : 'amber'}">${isVerified ? 'Verified' : 'Scheduled'}</span></td><td>${isCurrent ? `<button class="btn btn-light btn-sm" data-action="view-qr">${icon('qr')} Gate pass</button>` : `<button class="btn btn-light btn-sm" data-action="select-booking" data-id="${booking.propertyId}">Inspect</button>`}</td></tr>`;
+      return `<tr><td><div class="table-property"><img src="${prop.image}" alt="" /><div><strong>${prop.name}</strong><small>${booking.id} &middot; ${booking.time}</small></div></div></td><td>${formatDate(booking.date)}</td><td><span class="status-pill ${isVerified ? '' : 'amber'}">${isVerified ? 'Verified' : 'Scheduled'}</span></td><td>${isCurrent ? `<button class="btn btn-light btn-sm" data-action="view-qr">${icon('qr')} Gate pass</button>` : `<button class="btn btn-light btn-sm" data-action="select-booking" data-id="${booking.propertyId}">Inspect</button>`}</td></tr>`;
     }).join('')}</tbody></table>` : `<div class="empty-state">${icon('clock')}<h3>No visits yet</h3><p>Your visit history will appear here.</p></div>`}</article>`;
 }
 
