@@ -9,14 +9,14 @@ const properties = [
     id: 'rs-101', name: 'The Nest · Rohini', location: 'Sector 24, Rohini', city: 'Delhi NCR', nearby: '8 min from DTU',
     rent: 9500, localityMedian: 10200, deposit: 9500, gender: 'Girls', type: 'PG', image: 'assets/room-1.jpg', rating: 4.8, reviews: 42,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Study desk'], risk: 12, available: 'Available now',
-    pHashCheck: '64-bit pHash unique (ΔH = 14)', municipalStatus: 'MCD Registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (ΔH = 14)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'A calm, fully managed residence built around student life. Dedicated study corners, homestyle meals, and a verified owner with documented property papers.'
   },
   {
     id: 'rs-102', name: 'Campus Cove · Greater Noida', location: 'Knowledge Park II', city: 'Delhi NCR', nearby: '6 min from Galgotias University',
     rent: 11200, localityMedian: 11500, deposit: 11200, gender: 'Any', type: 'Co-living', image: 'assets/room-2.jpg', rating: 4.9, reviews: 68,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Laundry'], risk: 8, available: '2 beds left',
-    pHashCheck: '64-bit pHash unique (ΔH = 18)', municipalStatus: 'MCD Registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (ΔH = 18)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'Modern private and twin-sharing rooms with a strong digital security layer. Every listing image is hash-matched and every visit is confirmed through an in-person QR check.'
   },
   {
@@ -30,14 +30,14 @@ const properties = [
     id: 'rs-104', name: 'Aster House · Gurugram', location: 'Sector 55, Gurugram', city: 'Delhi NCR', nearby: '7 min from Sector 55 metro',
     rent: 14500, localityMedian: 14800, deposit: 14500, gender: 'Girls', type: 'Residence', image: 'assets/room-4.jpg', rating: 4.9, reviews: 51,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Housekeeping'], risk: 7, available: '1 room left',
-    pHashCheck: '64-bit pHash unique (ΔH = 21)', municipalStatus: 'MCD Registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (ΔH = 21)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'A premium student residence with attentive support and transparent move-in checkpoints. The proposed escrow flow keeps the deposit protected until arrival is verified.'
   },
   {
     id: 'rs-105', name: "Scholar’s Den · Noida", location: 'Sector 62, Noida', city: 'Delhi NCR', nearby: '5 min from Noida Sector 62 metro',
     rent: 10500, localityMedian: 10800, deposit: 10500, gender: 'Any', type: 'Co-living', image: 'assets/room-5.jpg', rating: 4.7, reviews: 47,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Community'], risk: 11, available: '3 beds left',
-    pHashCheck: '64-bit pHash unique (ΔH = 15)', municipalStatus: 'MCD Registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (ΔH = 15)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'A community-first co-living space with bright rooms and flexible plans. RentShield verification covers ownership records, listing consistency, and the visit-to-move-in trail.'
   },
   {
@@ -164,7 +164,7 @@ function rentDeltaLabel(property) {
 }
 
 function verifiedBadge() {
-  return `<span class="verified-badge">${icon('check-circle')} RentShield verified</span>`;
+  return `<span class="verified-badge">${icon('check-circle')} Demo: verified badge</span>`;
 }
 
 function propertyCard(property) {
@@ -219,7 +219,7 @@ function renderHome() {
               <div class="hero-property-meta"><div><strong>₹11,200 <small>/ month</small></strong></div><span>${icon('star')} 4.9</span></div>
             </div>
           </div>
-          <div class="floating-card float-risk"><span class="float-icon">${icon('shield')}</span><div><strong>Low-risk listing · 8/100</strong><small>pHash unique · MCD registered</small></div></div>
+          <div class="floating-card float-risk"><span class="float-icon">${icon('shield')}</span><div><strong>Low-risk listing · 8/100</strong><small>pHash unique · Sample: MCD registered</small></div></div>
           <div class="floating-card float-escrow"><span class="float-icon">${icon('wallet')}</span><div><strong>₹0 paid pre-visit</strong><small>Deposit protected in demo escrow</small></div></div>
         </div>
       </div>
@@ -331,11 +331,11 @@ function renderListings() {
   const results = filteredListings();
   const chips = [
     ['all', 'All stays'],
-    ['mcd', 'MCD Registered'],
+    ['mcd', 'Sample: MCD registered'],
     ['under10', 'Under ₹10,000']
   ];
   return `
-    <section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">Verified student stays</span><h1>Your next address,<br />with fewer unknowns.</h1><p>Search managed PGs, residences, and co-living spaces across Delhi NCR. Every listing surfaces its risk score, pHash status, and municipal badge.</p></div></section>
+    <section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">Verified student stays</span><h1>Your next address,<br />with fewer unknowns.</h1><p>Search managed PGs, residences, and co-living spaces across Delhi NCR. Every listing surfaces its risk score, pHash status, and municipal badge.</p><p style="margin-top:10px;font-size:12px;color:var(--muted)"><strong>Demo listings.</strong> Verification results are simulated.</p></div></section>
     <section class="section" style="padding-top:34px">
       <div class="section-inner">
         <div class="listings-toolbar">
@@ -841,7 +841,7 @@ function openProperty(id) {
         <div>${icon('check-circle')} <span><strong>Photo check:</strong> ${property.pHashCheck}</span></div>
         <div>${icon('check-circle')} <span><strong>Rent check:</strong> ${rentDeltaLabel(property)} (${money(property.localityMedian)})</span></div>
         <div>${icon('check-circle')} <span><strong>Municipal badge:</strong> ${property.municipalStatus}</span></div>
-        <div>${icon('check-circle')} <span><strong>Risk score:</strong> ${property.risk} / 100 · Owner KYC checked</span></div>
+        <div>${icon('check-circle')} <span><strong>Risk score:</strong> ${property.risk} / 100 · Sample: KYC check</span></div>
         <div>${icon('check-circle')} <span><strong>Token policy:</strong> Rs 500 token (no-show: 50% landlord / 50% student refund)</span></div>
         <div>${icon('check-circle')} <span><strong>Arrival rule:</strong> Door QR + 15m proximity gate</span></div>
       </div></div>
