@@ -1,50 +1,50 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const icon = (name, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const money = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
+const money = (value) => `Rs ${Number(value).toLocaleString('en-IN')}`;
 const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
 
 const properties = [
   {
-    id: 'rs-101', name: 'The Nest · Rohini', location: 'Sector 24, Rohini', city: 'Delhi NCR', nearby: '8 min from DTU',
+    id: 'rs-101', name: 'The Nest - Rohini', location: 'Sector 24, Rohini', city: 'Delhi NCR', nearby: '8 min from DTU',
     rent: 9500, localityMedian: 10200, deposit: 9500, gender: 'Girls', type: 'PG', image: 'assets/room-1.jpg', rating: 4.8, reviews: 42,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Study desk'], risk: 12, available: 'Available now',
-    pHashCheck: '64-bit pHash unique (ΔH = 14)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (delta-H = 14)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'A calm, fully managed residence built around student life. Dedicated study corners, homestyle meals, and a sample owner profile.'
   },
   {
-    id: 'rs-102', name: 'Campus Cove · Greater Noida', location: 'Knowledge Park II', city: 'Delhi NCR', nearby: '6 min from Galgotias University',
+    id: 'rs-102', name: 'Campus Cove - Greater Noida', location: 'Knowledge Park II', city: 'Delhi NCR', nearby: '6 min from Galgotias University',
     rent: 11200, localityMedian: 11500, deposit: 11200, gender: 'Any', type: 'Co-living', image: 'assets/room-2.jpg', rating: 4.9, reviews: 68,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Laundry'], risk: 8, available: '2 beds left',
-    pHashCheck: '64-bit pHash unique (ΔH = 18)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (delta-H = 18)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'Modern private and twin-sharing rooms with a strong digital security layer. Every listing image is hash-matched and every visit is confirmed through an in-person QR check.'
   },
   {
-    id: 'rs-103', name: 'Urban Nest · Shakarpur', location: 'Shakarpur, East Delhi', city: 'Delhi NCR', nearby: '10 min from Nehru Place',
+    id: 'rs-103', name: 'Urban Nest - Shakarpur', location: 'Shakarpur, East Delhi', city: 'Delhi NCR', nearby: '10 min from Nehru Place',
     rent: 8800, localityMedian: 9000, deposit: 8800, gender: 'Boys', type: 'PG', image: 'assets/room-3.jpg', rating: 4.6, reviews: 35,
     amenities: ['Wi-Fi', 'Meals', 'Study desk', 'Power backup'], risk: 16, available: 'Available now',
-    pHashCheck: '64-bit pHash unique (ΔH = 11)', municipalStatus: 'Sample: Informal PG (disclosed)', municipalRegistered: false,
+    pHashCheck: '64-bit pHash unique (delta-H = 11)', municipalStatus: 'Sample: Informal PG (disclosed)', municipalRegistered: false,
     description: 'A practical, well-connected stay for students and young professionals. Clear rental terms, verified amenities, and no payment requested before the visit.'
   },
   {
-    id: 'rs-104', name: 'Aster House · Gurugram', location: 'Sector 55, Gurugram', city: 'Delhi NCR', nearby: '7 min from Sector 55 metro',
+    id: 'rs-104', name: 'Aster House - Gurugram', location: 'Sector 55, Gurugram', city: 'Delhi NCR', nearby: '7 min from Sector 55 metro',
     rent: 14500, localityMedian: 14800, deposit: 14500, gender: 'Girls', type: 'Residence', image: 'assets/room-4.jpg', rating: 4.9, reviews: 51,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Housekeeping'], risk: 7, available: '1 room left',
-    pHashCheck: '64-bit pHash unique (ΔH = 21)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (delta-H = 21)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'A premium student residence with attentive support and transparent move-in checkpoints. The proposed escrow flow keeps the deposit protected until arrival is verified.'
   },
   {
-    id: 'rs-105', name: "Scholar’s Den · Noida", location: 'Sector 62, Noida', city: 'Delhi NCR', nearby: '5 min from Noida Sector 62 metro',
+    id: 'rs-105', name: "Scholar's Den - Noida", location: 'Sector 62, Noida', city: 'Delhi NCR', nearby: '5 min from Noida Sector 62 metro',
     rent: 10500, localityMedian: 10800, deposit: 10500, gender: 'Any', type: 'Co-living', image: 'assets/room-5.jpg', rating: 4.7, reviews: 47,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Community'], risk: 11, available: '3 beds left',
-    pHashCheck: '64-bit pHash unique (ΔH = 15)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
+    pHashCheck: '64-bit pHash unique (delta-H = 15)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
     description: 'A community-first co-living space with bright rooms and flexible plans. RentShield verification covers ownership records, listing consistency, and the visit-to-move-in trail.'
   },
   {
-    id: 'rs-106', name: 'Maple Rooms · Pitampura', location: 'Vaishali, Pitampura', city: 'Delhi NCR', nearby: '9 min from Pitampura metro',
+    id: 'rs-106', name: 'Maple Rooms - Pitampura', location: 'Vaishali, Pitampura', city: 'Delhi NCR', nearby: '9 min from Pitampura metro',
     rent: 7900, localityMedian: 8500, deposit: 7900, gender: 'Boys', type: 'PG', image: 'assets/room-2.jpg', rating: 4.5, reviews: 29,
     amenities: ['Wi-Fi', 'Meals', 'Power backup', 'Study desk'], risk: 18, available: 'Available now',
-    pHashCheck: '64-bit pHash unique (ΔH = 9)', municipalStatus: 'Sample: Informal PG (disclosed)', municipalRegistered: false,
+    pHashCheck: '64-bit pHash unique (delta-H = 9)', municipalStatus: 'Sample: Informal PG (disclosed)', municipalRegistered: false,
     description: 'An affordable, no-surprise stay with essential amenities and a documented dispute process. Ideal for students who want clarity without paying a blind advance.'
   }
 ];
@@ -60,7 +60,7 @@ const protectionLayers = [
 
 const journey = [
   { icon: 'search', title: 'Discover', detail: 'Browse student-friendly stays near your campus. Every card shows its risk score, pHash status, and transparent municipal badge.' },
-  { icon: 'shield', title: 'Screen', detail: 'RentShield checks 64-bit image hashes (ΔH > 5), compares rent against the locality median, and surfaces risk flags before you pay anything.' },
+  { icon: 'shield', title: 'Screen', detail: 'RentShield checks 64-bit image hashes (Delta H > 5), compares rent against the locality median, and surfaces risk flags before you pay anything.' },
   { icon: 'calendar', title: 'Reserve', detail: 'Choose a visit slot with a simulated Rs 500 visit token. Show up and it is adjusted/refunded. No-show: 50% goes to the landlord, 50% returns to the student.' },
   { icon: 'qr', title: 'Verify visit', detail: 'At the property, scan the door QR within 15 metres of the entrance. The demo logs proximity and timestamp against your booking.' },
   { icon: 'key', title: 'Move in', detail: 'After the visit is verified, the proposed deposit escrow becomes available. Room details and agreed terms are reconfirmed.' },
@@ -176,12 +176,12 @@ function propertyCard(property) {
         <img src="${property.image}" alt="${escapeHtml(property.name)} room" loading="lazy" />
         ${verifiedBadge()}
         <button class="save-btn ${saved ? 'saved' : ''}" data-action="save" data-id="${property.id}" aria-label="${saved ? 'Remove from saved' : 'Save property'}">${icon('heart')}</button>
-        <span class="property-type">${(() => { const g = property.gender === 'Any' ? 'Co-living' : property.gender; return g === property.type ? g : g + ' · ' + property.type; })()}</span>
+        <span class="property-type">${(() => { const g = property.gender === 'Any' ? 'Co-living' : property.gender; return g === property.type ? g : g + ' - ' + property.type; })()}</span>
       </div>
       <div class="property-body">
-        <div class="property-location">${icon('pin')} ${property.location} · ${property.nearby}</div>
+        <div class="property-location">${icon('pin')} ${property.location} - ${property.nearby}</div>
         <h3>${property.name}</h3>
-        <div class="property-rating">${icon('star')} ${ratingLabel(property.id)}<span>·</span><span>Risk ${property.risk}/100</span></div>
+        <div class="property-rating">${icon('star')} ${ratingLabel(property.id)}<span>-</span><span>Risk ${property.risk}/100</span></div>
         <div class="signal-row">
           <span class="signal-tag ${property.municipalRegistered ? 'mcd' : 'informal'}">${property.municipalStatus}</span>
           <span class="signal-tag">${rentDeltaLabel(property)}</span>
@@ -216,18 +216,18 @@ function renderHome() {
           <div class="hero-property">
             <img src="assets/room-2.jpg" alt="Modern verified student room" />
             <div class="hero-property-body">
-              <div class="hero-property-top"><div><h3>Campus Cove</h3><p>${icon('pin')} Greater Noida · 6 min from campus</p></div>${verifiedBadge()}</div>
+              <div class="hero-property-top"><div><h3>Campus Cove</h3><p>${icon('pin')} Greater Noida - 6 min from campus</p></div>${verifiedBadge()}</div>
               <div class="hero-property-meta"><div><strong>Rs 11,200 <small>/ month</small></strong></div></div>
             </div>
           </div>
-          <div class="floating-card float-risk"><span class="float-icon">${icon('shield')}</span><div><strong>Sample: Low-risk listing · 8/100</strong><small>pHash unique · Sample: MCD registered</small></div></div>
-          <div class="floating-card float-escrow"><span class="float-icon">${icon('wallet')}</span><div><strong>₹0 paid pre-visit</strong><small>Deposit protected in demo escrow</small></div></div>
+          <div class="floating-card float-risk"><span class="float-icon">${icon('shield')}</span><div><strong>Sample: Low-risk listing - 8/100</strong><small>pHash unique - Sample: MCD registered</small></div></div>
+          <div class="floating-card float-escrow"><span class="float-icon">${icon('wallet')}</span><div><strong>Rs 0 paid pre-visit</strong><small>Deposit protected in demo escrow</small></div></div>
         </div>
       </div>
       <div class="hero-search-wrap">
         <form class="search-panel" data-form="home-search">
           <div class="search-field"><label for="homeLocation">Where do you want to stay?</label><div>${icon('pin')}<input id="homeLocation" name="query" placeholder="Campus, area or locality" value="Delhi NCR" /></div></div>
-          <div class="search-field"><label for="homeBudget">Monthly budget</label><div>${icon('wallet')}<select id="homeBudget" name="budget"><option value="any">Any budget</option><option value="10000">Under ₹10,000</option><option value="12000">Under ₹12,000</option><option value="15000">Under ₹15,000</option></select></div></div>
+          <div class="search-field"><label for="homeBudget">Monthly budget</label><div>${icon('wallet')}<select id="homeBudget" name="budget"><option value="any">Any budget</option><option value="10000">Under Rs 10,000</option><option value="12000">Under Rs 12,000</option><option value="15000">Under Rs 15,000</option></select></div></div>
           <div class="search-field"><label for="homeGender">Preferred stay</label><div>${icon('users')}<select id="homeGender" name="gender"><option value="any">Any stay</option><option value="Girls">Girls only</option><option value="Boys">Boys only</option><option value="Any">Co-living</option></select></div></div>
           <button class="btn btn-primary" type="submit">${icon('search')} Search stays</button>
         </form>
@@ -237,7 +237,7 @@ function renderHome() {
     <section class="trust-strip">
       <div class="trust-inner">
         <div class="trust-item"><span class="trust-icon">${icon('shield')}</span><div><strong>6 protection layers</strong><span>From listing to move-in</span></div></div>
-        <div class="trust-item"><span class="trust-icon">${icon('wallet')}</span><div><strong>₹0 blind advance</strong><span>No owner transfer pre-visit</span></div></div>
+        <div class="trust-item"><span class="trust-icon">${icon('wallet')}</span><div><strong>Rs 0 blind advance</strong><span>No owner transfer pre-visit</span></div></div>
         <div class="trust-item"><span class="trust-icon">${icon('qr')}</span><div><strong>15m QR check</strong><span>The room must match the listing</span></div></div>
         <div class="trust-item"><span class="trust-icon">${icon('clock')}</span><div><strong>Golden-Hour UTR kit</strong><span>1930-ready evidence in minutes</span></div></div>
       </div>
@@ -250,7 +250,7 @@ function renderHome() {
           <a class="text-link" href="#listings">View all stays ${icon('arrow')}</a>
         </div>
         <div class="filter-row" id="homeFilters">
-          ${[['all','All stays'],['under12','Under ₹12k'],['girls','Girls only'],['lowrisk','Lowest risk']].map(([key, label]) => `<button class="filter-chip ${state.homeFilter === key ? 'active' : ''}" data-action="home-filter" data-filter="${key}">${label}</button>`).join('')}
+          ${[['all','All stays'],['under12','Under Rs 12k'],['girls','Girls only'],['lowrisk','Lowest risk']].map(([key, label]) => `<button class="filter-chip ${state.homeFilter === key ? 'active' : ''}" data-action="home-filter" data-filter="${key}">${label}</button>`).join('')}
         </div>
         <div class="property-grid" id="homeGrid">${filteredHomeProperties().map(propertyCard).join('')}</div>
       </div>
@@ -333,7 +333,7 @@ function renderListings() {
   const chips = [
     ['all', 'All stays'],
     ['mcd', 'Sample: MCD registered'],
-    ['under10', 'Under ₹10,000']
+    ['under10', 'Under Rs 10,000']
   ];
   return `
     <section class="page-hero"><div class="page-hero-inner"><span class="eyebrow">Verified student stays</span><h1>Your next address,<br />with fewer unknowns.</h1><p>Search managed PGs, residences, and co-living spaces across Delhi NCR. Every listing surfaces its risk score, pHash status, and municipal badge.</p><p style="margin-top:10px;font-size:12px;color:var(--muted)"><strong>Demo listings.</strong> Verification results are simulated.</p></div></section>
@@ -341,7 +341,7 @@ function renderListings() {
       <div class="section-inner">
         <div class="listings-toolbar">
           <label class="toolbar-search">${icon('search')}<input data-listings-query type="search" placeholder="Search campus, locality or property" value="${escapeHtml(state.listings.query)}" aria-label="Search listings" /></label>
-          <select class="toolbar-select" data-listings-budget aria-label="Budget"><option value="any">Any budget</option><option value="10000" ${state.listings.budget === '10000' ? 'selected' : ''}>Under ₹10,000</option><option value="12000" ${state.listings.budget === '12000' ? 'selected' : ''}>Under ₹12,000</option><option value="15000" ${state.listings.budget === '15000' ? 'selected' : ''}>Under ₹15,000</option></select>
+          <select class="toolbar-select" data-listings-budget aria-label="Budget"><option value="any">Any budget</option><option value="10000" ${state.listings.budget === '10000' ? 'selected' : ''}>Under Rs 10,000</option><option value="12000" ${state.listings.budget === '12000' ? 'selected' : ''}>Under Rs 12,000</option><option value="15000" ${state.listings.budget === '15000' ? 'selected' : ''}>Under Rs 15,000</option></select>
           <select class="toolbar-select" data-listings-gender aria-label="Stay type"><option value="any">Any stay</option><option value="Girls" ${state.listings.gender === 'Girls' ? 'selected' : ''}>Girls only</option><option value="Boys" ${state.listings.gender === 'Boys' ? 'selected' : ''}>Boys only</option><option value="Any" ${state.listings.gender === 'Any' ? 'selected' : ''}>Co-living</option></select>
           <select class="toolbar-select" data-listings-sort aria-label="Sort listings"><option value="recommended" ${state.listings.sort === 'recommended' ? 'selected' : ''}>Recommended</option><option value="price-low" ${state.listings.sort === 'price-low' ? 'selected' : ''}>Price: low to high</option><option value="price-high" ${state.listings.sort === 'price-high' ? 'selected' : ''}>Price: high to low</option><option value="risk" ${state.listings.sort === 'risk' ? 'selected' : ''}>Lowest risk</option><option value="rating" ${state.listings.sort === 'rating' ? 'selected' : ''}>Top rated</option></select>
         </div>
@@ -379,7 +379,7 @@ function renderHow() {
     </section>
     <section class="section soft-section">
       <div class="section-inner">
-        <div class="section-heading"><div><span class="eyebrow">What sits underneath</span><h2>Protection you can inspect.</h2></div><p>Each layer solves a specific failure point in the student rental journey — and creates evidence for the next step.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">What sits underneath</span><h2>Protection you can inspect.</h2></div><p>Each layer solves a specific failure point in the student rental journey - and creates evidence for the next step.</p></div>
         <div class="detail-grid">${protectionLayers.map((layer, index) => `<article class="detail-card"><span class="num">0${index + 1}</span><h3>${layer.title}</h3><p>${layer.text}</p></article>`).join('')}</div>
       </div>
     </section>
@@ -391,7 +391,7 @@ function renderHow() {
 function journeyMarkup() {
   const current = journey[state.journeyStep];
   return `
-    <div class="journey-top"><strong>Interactive journey preview</strong><span>Step ${state.journeyStep + 1} of ${journey.length} · click to explore</span></div>
+    <div class="journey-top"><strong>Interactive journey preview</strong><span>Step ${state.journeyStep + 1} of ${journey.length} - click to explore</span></div>
     <div class="journey-steps">${journey.map((step, index) => `<button class="journey-step ${index === state.journeyStep ? 'active' : index < state.journeyStep ? 'done' : ''}" data-action="journey-step" data-step="${index}">${icon(index < state.journeyStep ? 'check' : step.icon)}<strong>${step.title}</strong></button>`).join('')}</div>
     <div class="journey-detail"><div><h3>${current.title}</h3><p>${current.detail}</p></div><button class="btn btn-light btn-sm" data-action="journey-next">${state.journeyStep === journey.length - 1 ? 'Restart journey' : 'Next checkpoint'} ${icon('arrow')}</button></div>`;
 }
@@ -413,10 +413,10 @@ function renderLandlords() {
             <div>${icon('wallet')}<div><strong>Bank account match</strong><span>Payout account name must match the owner/manager on record.</span></div></div>
           </div>
         </div></div>
-      <div class="landlord-form-card"><h3>Start your property profile</h3><p>Submit your details to create a landlord profile for review.</p><form data-form="landlord"><div class="form-grid"><div class="form-field full"><label for="ownerName">Your name</label><input id="ownerName" name="name" placeholder="e.g. Rohit Malhotra" required /></div><div class="form-field full"><label for="propertyName">Property name</label><input id="propertyName" name="property" placeholder="e.g. Maple Residency" required /></div><div class="form-field"><label for="ownerPhone">Mobile number</label><input id="ownerPhone" name="phone" type="tel" placeholder="98765 43210" required /></div><div class="form-field"><label for="propertyCity">City</label><select id="propertyCity" name="city"><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Mumbai</option></select></div><div class="form-field full"><label for="propertyAddress">Property address</label><input id="propertyAddress" name="address" placeholder="Building, street and locality" required /></div><div class="form-field"><label for="propertyType">Property type</label><select id="propertyType" name="type"><option>PG</option><option>Co-living</option><option>Residence</option><option>Independent floor</option></select></div><div class="form-field"><label for="propertyRent">Monthly rent (₹)</label><input id="propertyRent" name="rent" type="number" min="3000" placeholder="9500" required /></div></div><button class="btn btn-primary btn-block" style="margin-top:16px" type="submit">Create demo property profile ${icon('arrow')}</button></form></div>
+      <div class="landlord-form-card"><h3>Start your property profile</h3><p>Submit your details to create a landlord profile for review.</p><form data-form="landlord"><div class="form-grid"><div class="form-field full"><label for="ownerName">Your name</label><input id="ownerName" name="name" placeholder="e.g. Rohit Malhotra" required /></div><div class="form-field full"><label for="propertyName">Property name</label><input id="propertyName" name="property" placeholder="e.g. Maple Residency" required /></div><div class="form-field"><label for="ownerPhone">Mobile number</label><input id="ownerPhone" name="phone" type="tel" placeholder="98765 43210" required /></div><div class="form-field"><label for="propertyCity">City</label><select id="propertyCity" name="city"><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Mumbai</option></select></div><div class="form-field full"><label for="propertyAddress">Property address</label><input id="propertyAddress" name="address" placeholder="Building, street and locality" required /></div><div class="form-field"><label for="propertyType">Property type</label><select id="propertyType" name="type"><option>PG</option><option>Co-living</option><option>Residence</option><option>Independent floor</option></select></div><div class="form-field"><label for="propertyRent">Monthly rent (Rs )</label><input id="propertyRent" name="rent" type="number" min="3000" placeholder="9500" required /></div></div><button class="btn btn-primary btn-block" style="margin-top:16px" type="submit">Create demo property profile ${icon('arrow')}</button></form></div>
     </div></section>
     ${state.landlordProfiles.length ? `<section class="section soft-section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Your profiles</span><h2>Submitted property profiles</h2></div></div><div class="detail-grid">${state.landlordProfiles.map(p => `<article class="detail-card"><span class="num">${icon('building')}</span><h3>${esc(p.property)}</h3><p><strong>${esc(p.owner)}</strong> ? ${esc(p.city)} ? ${esc(p.type)}<br/>Rs.${esc(p.rent)}/month ? ${esc(p.address)}</p><p style="margin-top:8px"><span class="status-pill amber">${esc(p.status)}</span> <span style="color:var(--muted);font-size:12px">${esc(p.created)}</span></p></article>`).join('')}</div></div></section>` : ''}
-    <section class="section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Why list with RentShield</span><h2>Professional trust, without the friction.</h2></div></div><div class="landlord-benefits"><article class="benefit-card">${icon('shield')}<h3>Verification that builds confidence</h3><p>Ownership documents, photo pHash consistency, and property details are reviewed before a verified badge is shown.</p></article><article class="benefit-card">${icon('calendar')}<h3>Intent-led visit bookings</h3><p>Structured slots and a ₹500 pre-auth visit token help reduce no-shows and filter out casual enquiries.</p></article><article class="benefit-card">${icon('wallet')}<h3>Cleaner payment checkpoints</h3><p>The proposed escrow flow makes expectations clear for both owner and tenant before move-in.</p></article></div></div></section>`;
+    <section class="section"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Why list with RentShield</span><h2>Professional trust, without the friction.</h2></div></div><div class="landlord-benefits"><article class="benefit-card">${icon('shield')}<h3>Verification that builds confidence</h3><p>Ownership documents, photo pHash consistency, and property details are reviewed before a verified badge is shown.</p></article><article class="benefit-card">${icon('calendar')}<h3>Intent-led visit bookings</h3><p>Structured slots and a Rs 500 pre-auth visit token help reduce no-shows and filter out casual enquiries.</p></article><article class="benefit-card">${icon('wallet')}<h3>Cleaner payment checkpoints</h3><p>The proposed escrow flow makes expectations clear for both owner and tenant before move-in.</p></article></div></div></section>`;
 }
 
 function renderSafety() {
@@ -495,12 +495,12 @@ function renderScamResult(text) {
 
 function parseRecoverySms(text = '') {
   const utrMatch = text.match(/(?:utr|ref(?:\s*no)?|upi\s*ref(?:\s*no)?|txn(?:\s*id)?|rrn)[^0-9]{0,12}(\d{12})/i) || text.match(/\b(\d{12})\b/);
-  const amountMatch = text.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i);
+  const amountMatch = text.match(/(?:rs\.?|inr|Rs )\s*([\d,]+(?:\.\d{1,2})?)/i);
   const vpaMatch = text.match(/\b([a-z0-9._-]+@[a-z0-9]+)\b/i);
   const dateMatch = text.match(/\b(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i);
   return {
     utr: utrMatch ? utrMatch[1] : 'Not detected',
-    amount: amountMatch ? `₹${amountMatch[1]}` : 'Not detected',
+    amount: amountMatch ? `Rs ${amountMatch[1]}` : 'Not detected',
     vpa: vpaMatch ? vpaMatch[1] : 'Not detected',
     date: dateMatch ? dateMatch[1] : 'Today',
     hasUtr: Boolean(utrMatch)
@@ -596,13 +596,13 @@ function dashboardOverview() {
   const booking = activeBooking();
   return `${statCards()}
     <div class="dash-grid">
-      <article class="panel"><div class="panel-heading"><h2>Active protection</h2><button data-action="dash-tab" data-tab="rentals">View rental ${icon('arrow')}</button></div><div class="active-rental"><img src="${property.image}" alt="${property.name}" /><div>${verifiedBadge()}<h3>${property.name}</h3><p>${icon('pin')} ${property.location} · ${property.nearby}</p><span class="status-pill ${state.activeRental.escrowReleased ? '' : 'amber'}">${state.activeRental.escrowReleased ? 'Move-in approved' : state.activeRental.visitVerified ? 'Visit verified' : 'Verification in progress'}</span><div class="protection-progress"><div class="progress-label"><span>Rental checkpoints</span><strong>${dashProgress()}% protected</strong></div><div class="progress-bar"><span style="width:${dashProgress()}%"></span></div></div></div></div></article>
+      <article class="panel"><div class="panel-heading"><h2>Active protection</h2><button data-action="dash-tab" data-tab="rentals">View rental ${icon('arrow')}</button></div><div class="active-rental"><img src="${property.image}" alt="${property.name}" /><div>${verifiedBadge()}<h3>${property.name}</h3><p>${icon('pin')} ${property.location} - ${property.nearby}</p><span class="status-pill ${state.activeRental.escrowReleased ? '' : 'amber'}">${state.activeRental.escrowReleased ? 'Move-in approved' : state.activeRental.visitVerified ? 'Visit verified' : 'Verification in progress'}</span><div class="protection-progress"><div class="progress-label"><span>Rental checkpoints</span><strong>${dashProgress()}% protected</strong></div><div class="progress-bar"><span style="width:${dashProgress()}%"></span></div></div></div></div></article>
       <article class="panel"><div class="panel-heading"><h2>Next checkpoint</h2>${icon('qr')}</div>${visitCard(booking)}</article>
     </div>
     <div class="dash-grid">
       <article class="panel"><div class="panel-heading"><h2>Payment timeline</h2><button data-action="dash-tab" data-tab="payments">Details ${icon('arrow')}</button></div>${paymentTimeline()}</article>
       <article class="panel"><div class="panel-heading"><h2>Recent activity</h2></div><div class="activity-list">
-        <div class="activity-item"><span class="activity-dot">${icon('check')}</span><div><strong>Listing Shield screened</strong><small>${property.pHashCheck} · Risk ${property.risk}/100</small></div></div>
+        <div class="activity-item"><span class="activity-dot">${icon('check')}</span><div><strong>Listing Shield screened</strong><small>${property.pHashCheck} - Risk ${property.risk}/100</small></div></div>
             ${booking ? `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking.id})</strong><small>${formatDate(booking.date || daysFromNowISO(2))} &middot; ${booking.time || '11:00 AM'}</small></div></div>` : `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>No visit booked yet</strong><small>Book a visit to start your protection trail.</small></div></div>`}
 <div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m away)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
       </div></article>
@@ -614,9 +614,9 @@ function visitCard(booking = activeBooking()) {
   const day = dateParts[2];
   const month = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(dateParts[1]) - 1];
   const next = state.activeRental.visitVerified
-    ? `<div style="text-align:right"><span class="status-pill" style="margin-bottom:8px;display:inline-flex">Door QR verified · 11.4m</span><div><button class="btn btn-primary btn-sm" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div></div>`
+    ? `<div style="text-align:right"><span class="status-pill" style="margin-bottom:8px;display:inline-flex">Door QR verified - 11.4m</span><div><button class="btn btn-primary btn-sm" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div></div>`
     : `<button class="btn btn-outline-light btn-sm" data-action="view-qr">View QR pass</button>`;
-  return `<div class="visit-card"><div class="visit-date"><div class="date-tile"><small>${month}</small><strong>${day}</strong></div><div><h3>${activeProperty().name}</h3><p>${booking?.time || '11:00 AM'} · ${activeProperty().nearby}</p><p style="margin-top:8px;font-size:12px;color:${state.activeRental.visitVerified ? '#2f7a55' : '#6b7280'};line-height:1.55">${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'Scan the door QR at the property to unlock your Rs 500 visit token outcome.'}</p></div></div>${next}</div>`;
+  return `<div class="visit-card"><div class="visit-date"><div class="date-tile"><small>${month}</small><strong>${day}</strong></div><div><h3>${activeProperty().name}</h3><p>${booking?.time || '11:00 AM'} - ${activeProperty().nearby}</p><p style="margin-top:8px;font-size:12px;color:${state.activeRental.visitVerified ? '#2f7a55' : '#6b7280'};line-height:1.55">${state.activeRental.visitVerified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'Scan the door QR at the property to unlock your Rs 500 visit token outcome.'}</p></div></div>${next}</div>`;
 }
 
 function paymentTimeline() {
@@ -651,12 +651,12 @@ function qrPanelContent() {
   const nextBtn = verified
     ? `<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="dash-tab" data-tab="payments">Proceed to Move-in Escrow ${icon('arrow')}</button></div>`
     : `<div class="form-actions" style="margin-top:14px"><button class="btn btn-primary btn-block" data-action="verify-visit">Simulate door scan</button></div>`;
-  return `${verified ? '<span class="status-pill">Door QR verified · 11.4m</span>' : '<span class="status-pill violet">Demo QR preview</span>'}<div class="qr-frame">${qrSvg(activeProperty().id)}</div><h3>Property gate pass</h3><p>${verified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'In the live app, scanning this at the property door within 15 metres confirms a real visit.'}</p>${nextBtn}`;
+  return `${verified ? '<span class="status-pill">Door QR verified - 11.4m</span>' : '<span class="status-pill violet">Demo QR preview</span>'}<div class="qr-frame">${qrSvg(activeProperty().id)}</div><h3>Property gate pass</h3><p>${verified ? 'Physical presence confirmed. Your Rs 500 Fair Visit Token is now unlocked (credited toward your deposit or refunded if you pass).' : 'In the live app, scanning this at the property door within 15 metres confirms a real visit.'}</p>${nextBtn}`;
 }
 
 function dashboardPayments() {
-  return `<div class="dash-grid"><article class="panel"><div class="panel-heading"><h2>Payment checkpoints</h2><span class="status-pill violet">Simulated</span></div>${paymentTimeline()}<div class="booking-summary" style="margin-bottom:0"><div><span>Total protected</span><strong>${money(activeProperty().deposit)}</strong></div><div><span>Payment partner</span><strong>Licensed PA · proposed</strong></div><div><span>Release condition</span><strong>${state.activeRental.visitVerified ? 'Visit verified · eligible' : 'Complete visit verification'}</strong></div></div></article><article class="panel"><div class="panel-heading"><h2>Escrow control</h2></div><div style="padding:10px 0 4px"><span class="status-pill ${state.activeRental.escrowReleased ? '' : 'amber'}">${state.activeRental.escrowReleased ? 'Released' : 'Held securely'}</span><h2 style="font-size:34px;letter-spacing:-1.2px;margin:16px 0 6px">${money(activeProperty().deposit)}</h2><p style="color:var(--muted);font-size:12px;line-height:1.7">${state.activeRental.escrowReleased ? 'The simulated deposit has been released after all demo checkpoints were completed.' : state.activeRental.visitVerified ? 'The visit is verified. You can now simulate the final escrow release.' : 'The deposit remains controlled until the property visit is verified. Complete the demo visit to unlock release.'}</p><button class="btn ${state.activeRental.escrowReleased ? 'btn-success' : 'btn-primary'} btn-block" style="margin-top:20px" data-action="release-escrow" ${!state.activeRental.visitVerified || state.activeRental.escrowReleased ? 'disabled' : ''}>${icon(state.activeRental.escrowReleased ? 'check' : 'lock')} ${state.activeRental.escrowReleased ? 'Escrow released' : 'Simulate escrow release'}</button></div></article></div>
-    <article class="panel"><div class="panel-heading"><h2>Transaction ledger</h2><button data-action="download-ledger">${icon('download')} Export demo CSV</button></div><table class="dash-table"><thead><tr><th>Reference</th><th>Purpose</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>TOK-500-2048</td><td>Visit token</td><td>₹500</td><td><span class="status-pill">Held</span></td></tr><tr><td>ESC-11200-2048</td><td>Security deposit</td><td>${money(activeProperty().deposit)}</td><td><span class="status-pill ${state.activeRental.escrowReleased ? '' : 'amber'}">${state.activeRental.escrowReleased ? 'Released' : 'In escrow'}</span></td></tr><tr><td>RENT-11200-2048</td><td>First month rent</td><td>${money(activeProperty().rent)}</td><td><span class="status-pill violet">${state.activeRental.visitVerified ? 'Ready' : 'Locked'}</span></td></tr></tbody></table></article>`;
+  return `<div class="dash-grid"><article class="panel"><div class="panel-heading"><h2>Payment checkpoints</h2><span class="status-pill violet">Simulated</span></div>${paymentTimeline()}<div class="booking-summary" style="margin-bottom:0"><div><span>Total protected</span><strong>${money(activeProperty().deposit)}</strong></div><div><span>Payment partner</span><strong>Licensed PA - proposed</strong></div><div><span>Release condition</span><strong>${state.activeRental.visitVerified ? 'Visit verified - eligible' : 'Complete visit verification'}</strong></div></div></article><article class="panel"><div class="panel-heading"><h2>Escrow control</h2></div><div style="padding:10px 0 4px"><span class="status-pill ${state.activeRental.escrowReleased ? '' : 'amber'}">${state.activeRental.escrowReleased ? 'Released' : 'Held securely'}</span><h2 style="font-size:34px;letter-spacing:-1.2px;margin:16px 0 6px">${money(activeProperty().deposit)}</h2><p style="color:var(--muted);font-size:12px;line-height:1.7">${state.activeRental.escrowReleased ? 'The simulated deposit has been released after all demo checkpoints were completed.' : state.activeRental.visitVerified ? 'The visit is verified. You can now simulate the final escrow release.' : 'The deposit remains controlled until the property visit is verified. Complete the demo visit to unlock release.'}</p><button class="btn ${state.activeRental.escrowReleased ? 'btn-success' : 'btn-primary'} btn-block" style="margin-top:20px" data-action="release-escrow" ${!state.activeRental.visitVerified || state.activeRental.escrowReleased ? 'disabled' : ''}>${icon(state.activeRental.escrowReleased ? 'check' : 'lock')} ${state.activeRental.escrowReleased ? 'Escrow released' : 'Simulate escrow release'}</button></div></article></div>
+    <article class="panel"><div class="panel-heading"><h2>Transaction ledger</h2><button data-action="download-ledger">${icon('download')} Export demo CSV</button></div><table class="dash-table"><thead><tr><th>Reference</th><th>Purpose</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>TOK-500-2048</td><td>Visit token</td><td>Rs 500</td><td><span class="status-pill">Held</span></td></tr><tr><td>ESC-11200-2048</td><td>Security deposit</td><td>${money(activeProperty().deposit)}</td><td><span class="status-pill ${state.activeRental.escrowReleased ? '' : 'amber'}">${state.activeRental.escrowReleased ? 'Released' : 'In escrow'}</span></td></tr><tr><td>RENT-11200-2048</td><td>First month rent</td><td>${money(activeProperty().rent)}</td><td><span class="status-pill violet">${state.activeRental.visitVerified ? 'Ready' : 'Locked'}</span></td></tr></tbody></table></article>`;
 }
 
 function dashboardDisputes() {
@@ -672,7 +672,7 @@ function dashboardRecovery() {
     <div class="dash-grid">
       <article class="panel">
         <div class="panel-heading"><h2>Paste bank or UPI alert SMS</h2><button data-action="load-sample-sms">Load sample scam SMS</button></div>
-        <p style="color:var(--muted);font-size:12px;line-height:1.65;margin:0 0 12px">Victim freeze rates drop sharply after the 60–120 minute Golden Hour. Paste any transaction SMS below to extract the 12-digit UTR locally in your browser.</p>
+        <p style="color:var(--muted);font-size:12px;line-height:1.65;margin:0 0 12px">Victim freeze rates drop sharply after the 60-120 minute Golden Hour. Paste any transaction SMS below to extract the 12-digit UTR locally in your browser.</p>
         <div class="form-field">
           <label for="recoverySmsInput">Transaction SMS / Alert text</label>
           <textarea id="recoverySmsInput" data-recovery-sms style="min-height:130px" placeholder="Paste bank or UPI debit SMS containing 12-digit UTR / Ref No...">${escapeHtml(state.recoverySms)}</textarea>
@@ -777,7 +777,7 @@ function renderRoute() {
   view.innerHTML = (renderers[route] || renderHome)();
   $$('.main-nav a').forEach((link) => link.classList.toggle('active', link.dataset.nav === route));
   const titles = { home: 'Student stays, minus the risk', listings: 'Find a verified stay', how: 'How protection works', landlords: 'List your property', safety: 'Trust & safety', dashboard: 'Your RentShield dashboard' };
-  document.title = `RentShield — ${titles[route] || titles.home}`;
+  document.title = `RentShield - ${titles[route] || titles.home}`;
   $('#mainNav').classList.remove('open');
   if (window.__pendingSafety && route === 'safety') {
     const t = window.__pendingSafety;
@@ -838,14 +838,14 @@ function openProperty(id) {
     <button class="modal-close" data-action="close-modal" aria-label="Close">${icon('close')}</button>
     <div class="modal-hero"><img src="${property.image}" alt="${property.name}" />${verifiedBadge()}</div>
     <div class="modal-body">
-      <div class="modal-title-row"><div><h2>${property.name}</h2><p>${icon('pin')} ${property.location} · ${property.nearby}</p></div><div class="modal-price"><strong>${money(property.rent)}</strong><small>per month · ${money(property.deposit)} deposit</small></div></div>
+      <div class="modal-title-row"><div><h2>${property.name}</h2><p>${icon('pin')} ${property.location} - ${property.nearby}</p></div><div class="modal-price"><strong>${money(property.rent)}</strong><small>per month - ${money(property.deposit)} deposit</small></div></div>
       <div class="modal-section"><h3>About this stay</h3><p>${property.description}</p></div>
       <div class="modal-section"><h3>What is included</h3><div class="modal-amenities">${property.amenities.map((item) => `<span>${icon(item === 'Wi-Fi' ? 'wifi' : item === 'Meals' ? 'meal' : item === 'AC' ? 'snow' : item === 'Study desk' ? 'grid' : 'check')} ${item}</span>`).join('')}</div></div>
       <div class="modal-section"><h3>Listing Shield inspection</h3><div class="protection-checks">
         <div>${icon('check-circle')} <span><strong>Photo check:</strong> ${property.pHashCheck}</span></div>
         <div>${icon('check-circle')} <span><strong>Rent check:</strong> ${rentDeltaLabel(property)} (${money(property.localityMedian)})</span></div>
         <div>${icon('check-circle')} <span><strong>Municipal badge:</strong> ${property.municipalStatus}</span></div>
-        <div>${icon('check-circle')} <span><strong>Risk score:</strong> ${property.risk} / 100 · Sample: KYC check</span></div>
+        <div>${icon('check-circle')} <span><strong>Risk score:</strong> ${property.risk} / 100 - Sample: KYC check</span></div>
         <div>${icon('check-circle')} <span><strong>Token policy:</strong> Rs 500 token (no-show: 50% landlord / 50% student refund)</span></div>
         <div>${icon('check-circle')} <span><strong>Arrival rule:</strong> Door QR + 15m proximity gate</span></div>
       </div></div>
@@ -1040,9 +1040,9 @@ document.addEventListener('click', (event) => {
   if (action === 'copy-packet') {
     const packet = build1930Packet(state.recoverySms);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(packet).then(() => toast('1930 evidence packet copied.')).catch(() => toast('Packet ready — use Download if clipboard is blocked.'));
+      navigator.clipboard.writeText(packet).then(() => toast('1930 evidence packet copied.')).catch(() => toast('Packet ready - use Download if clipboard is blocked.'));
     } else {
-      toast('Packet ready — use Download to save.');
+      toast('Packet ready - use Download to save.');
     }
   }
   if (action === 'download-packet') {

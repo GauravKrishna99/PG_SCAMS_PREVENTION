@@ -1,5 +1,5 @@
 /* =========================================================
-   RENTSHIELD — WARM TRUST MARKETPLACE
+   RENTSHIELD - WARM TRUST MARKETPLACE
    Clean single-pass stylesheet: warm cream paper, crisp ink,
    marigold & coral accents, emerald verification, indigo escrow.
    ========================================================= */
@@ -684,7 +684,7 @@ svg {
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: "+"; font-size: 20px; color: var(--accent-dark); font-weight: 500; }
-.faq-item[open] summary::after { content: "−"; }
+.faq-item[open] summary::after { content: "-"; }
 .faq-item p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 
 /* INNER PAGE HEROES & TOOLBAR */
