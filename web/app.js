@@ -23,7 +23,7 @@ const properties = [
     id: 'rs-103', name: 'Urban Nest · Shakarpur', location: 'Shakarpur, East Delhi', city: 'Delhi NCR', nearby: '10 min from Nehru Place',
     rent: 8800, localityMedian: 9000, deposit: 8800, gender: 'Boys', type: 'PG', image: 'assets/room-3.jpg', rating: 4.6, reviews: 35,
     amenities: ['Wi-Fi', 'Meals', 'Study desk', 'Power backup'], risk: 16, available: 'Available now',
-    pHashCheck: '64-bit pHash unique (ΔH = 11)', municipalStatus: 'Informal PG (disclosed)', municipalRegistered: false,
+    pHashCheck: '64-bit pHash unique (ΔH = 11)', municipalStatus: 'Sample: Informal PG (disclosed)', municipalRegistered: false,
     description: 'A practical, well-connected stay for students and young professionals. Clear rental terms, verified amenities, and no payment requested before the visit.'
   },
   {
@@ -44,7 +44,7 @@ const properties = [
     id: 'rs-106', name: 'Maple Rooms · Pitampura', location: 'Vaishali, Pitampura', city: 'Delhi NCR', nearby: '9 min from Pitampura metro',
     rent: 7900, localityMedian: 8500, deposit: 7900, gender: 'Boys', type: 'PG', image: 'assets/room-2.jpg', rating: 4.5, reviews: 29,
     amenities: ['Wi-Fi', 'Meals', 'Power backup', 'Study desk'], risk: 18, available: 'Available now',
-    pHashCheck: '64-bit pHash unique (ΔH = 9)', municipalStatus: 'Informal PG (disclosed)', municipalRegistered: false,
+    pHashCheck: '64-bit pHash unique (ΔH = 9)', municipalStatus: 'Sample: Informal PG (disclosed)', municipalRegistered: false,
     description: 'An affordable, no-surprise stay with essential amenities and a documented dispute process. Ideal for students who want clarity without paying a blind advance.'
   }
 ];
