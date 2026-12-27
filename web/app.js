@@ -10,7 +10,7 @@ const properties = [
     rent: 9500, localityMedian: 10200, deposit: 9500, gender: 'Girls', type: 'PG', image: 'assets/room-1.jpg', rating: 4.8, reviews: 42,
     amenities: ['Wi-Fi', 'Meals', 'AC', 'Study desk'], risk: 12, available: 'Available now',
     pHashCheck: '64-bit pHash unique (ΔH = 14)', municipalStatus: 'Sample: MCD registered', municipalRegistered: true,
-    description: 'A calm, fully managed residence built around student life. Dedicated study corners, homestyle meals, and a verified owner with documented property papers.'
+    description: 'A calm, fully managed residence built around student life. Dedicated study corners, homestyle meals, and a sample owner profile.'
   },
   {
     id: 'rs-102', name: 'Campus Cove · Greater Noida', location: 'Knowledge Park II', city: 'Delhi NCR', nearby: '6 min from Galgotias University',
@@ -216,10 +216,10 @@ function renderHome() {
             <img src="assets/room-2.jpg" alt="Modern verified student room" />
             <div class="hero-property-body">
               <div class="hero-property-top"><div><h3>Campus Cove</h3><p>${icon('pin')} Greater Noida · 6 min from campus</p></div>${verifiedBadge()}</div>
-              <div class="hero-property-meta"><div><strong>₹11,200 <small>/ month</small></strong></div><span>${icon('star')} 4.9</span></div>
+              <div class="hero-property-meta"><div><strong>Rs 11,200 <small>/ month</small></strong></div></div>
             </div>
           </div>
-          <div class="floating-card float-risk"><span class="float-icon">${icon('shield')}</span><div><strong>Low-risk listing · 8/100</strong><small>pHash unique · Sample: MCD registered</small></div></div>
+          <div class="floating-card float-risk"><span class="float-icon">${icon('shield')}</span><div><strong>Sample: Low-risk listing · 8/100</strong><small>pHash unique · Sample: MCD registered</small></div></div>
           <div class="floating-card float-escrow"><span class="float-icon">${icon('wallet')}</span><div><strong>₹0 paid pre-visit</strong><small>Deposit protected in demo escrow</small></div></div>
         </div>
       </div>
@@ -405,7 +405,7 @@ function renderLandlords() {
     <section class="landlord-hero"><div class="landlord-hero-inner">
       <div><span class="eyebrow">For genuine property owners</span><h1>Good properties deserve <span>verified demand.</span></h1><p>Join a trust-first student housing network. Show your paperwork once, cut no-shows with a fair token policy (no-show split: 50% landlord / 50% student), and build a professional rental record with every tenant.</p><div class="role-list"><div>${icon('check-circle')} Verification badge that means something</div><div>${icon('check-circle')} Fewer no-shows (fair 50/50 token split)</div><div>${icon('check-circle')} Documented terms and payment checkpoints</div></div>
         <div style="margin-top:22px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;max-width:520px">
-          <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)">How we verify landlords</p>
+          <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)">How we plan to verify landlords</p>
           <div class="checklist" style="gap:10px">
             <div>${icon('file')}<div><strong>Ownership / electricity bill</strong><span>Property document or recent utility bill must match the listed address.</span></div></div>
             <div>${icon('eye')}<div><strong>Live video walkthrough</strong><span>Quick live check confirms the room/property exists as shown.</span></div></div>
@@ -442,7 +442,7 @@ function renderSafety() {
         </article>
       </div>
     </div></section>
-    <section class="section soft-section" id="safety-payments"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Prototype transparency</span><h2>What is real in this demo?</h2></div></div><div class="detail-grid"><article class="detail-card"><span class="num">${icon('check')}</span><h3>Working interactions</h3><p>Search, filters, saved homes, visit booking, dashboard state, QR preview, dispute forms, and the UTR SMS parser work locally in your browser.</p></article><article class="detail-card"><span class="num">${icon('lock')}</span><h3>Simulated money flows</h3><p>No real payment is collected. Token holds, escrow, and releases are visual demonstrations of the proposed PA flow.</p></article><article class="detail-card"><span class="num">${icon('users')}</span><h3>Conceptual verification</h3><p>Listings and risk scores are sample data. A production launch would require licensed partners, KYC, legal review, and live verification operations.</p></article></div></div></section>`;
+    <section class="section soft-section" id="safety-payments"><div class="section-inner"><div class="section-heading"><div><span class="eyebrow">Prototype transparency</span><h2>What is real in this demo?</h2></div></div><div class="detail-grid"><article class="detail-card"><span class="num">${icon('check')}</span><h3>Working interactions</h3><p>Search, filters, saved homes, visit booking, dashboard state, QR preview, dispute forms, and the UTR SMS parser work in this demo. Form submissions are saved to a demo database.</p></article><article class="detail-card"><span class="num">${icon('lock')}</span><h3>Simulated money flows</h3><p>No real payment is collected. Token holds, escrow, and releases are visual demonstrations of the proposed PA flow.</p></article><article class="detail-card"><span class="num">${icon('users')}</span><h3>Conceptual verification</h3><p>Listings and risk scores are sample data. A production launch would require licensed partners, KYC, legal review, and live verification operations.</p></article></div></div></section>`;
 }
 
 function dashProgress() {
@@ -542,7 +542,7 @@ function renderDashboard() {
         <div class="demo-note"><strong>Demo workspace</strong><br />Actions are saved in this browser and to a demo database for this prototype. No real payments or 1930 submissions are made.</div>
       </aside>
       <div class="dash-main">
-        <div class="dash-heading"><div><h1>${dashboardTitle()}</h1><p>${dashboardSubtitle()}</p></div><span class="demo-pill"><span></span> Live prototype</span></div>
+        <div class="dash-heading"><div><h1>${dashboardTitle()}</h1><p>${dashboardSubtitle()}</p><p style="margin-top:8px;font-size:11px;color:var(--muted)"><strong>Sample data:</strong> visits, saved homes, and escrow shown here are demo examples.</p></div><span class="demo-pill"><span></span> Live prototype</span></div>
         ${dashboardContent()}
       </div>
     </section>`;
@@ -550,7 +550,7 @@ function renderDashboard() {
 
 function dashboardTitle() {
   return ({
-    overview: `Good evening, ${esc(((getUser()||{}).name||'there').split(/\s+/)[0])}`,
+    overview: `Welcome, ${esc(((getUser()||{}).name||'there').split(/\s+/)[0])}`,
     rentals: 'My rentals',
     visits: 'Visits & gate passes',
     payments: 'Payments & escrow',
