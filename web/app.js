@@ -447,6 +447,7 @@ function renderSafety() {
 }
 
 function dashProgress() {
+  if (!state.bookings.length) return 0;
   return 50 + (state.activeRental.visitVerified ? 25 : 0) + (state.activeRental.escrowReleased ? 25 : 0);
 }
 
