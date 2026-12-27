@@ -71,6 +71,7 @@ const SAMPLE_SCAM_SMS = 'Dear Customer, Rs.3500.00 debited from A/c XX4821 on 06
 const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const daysFromNowISO = (n) => { const d=new Date(); d.setDate(d.getDate()+n); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const STORAGE_KEY = 'rentshield-demo-v1';
+const stateKey = () => { const u = getUser(); return STORAGE_KEY + ':' + (u && u.phone ? u.phone : 'guest'); };
 const USER_KEY = 'rentshield-user';
 const DB_KEY = 'rentshield-users-db';
 const GUEST_KEY = 'rentshield-guest';
@@ -103,8 +104,8 @@ const esc = (v='') => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;',
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
 const defaultState = {
-  saved: ['rs-101', 'rs-104'],
-  bookings: [{ id: 'VIS-2048', propertyId: 'rs-102', date: daysFromNowISO(2), time: '11:00 AM', status: 'Visit scheduled', proximity: null }],
+  saved: [],
+  bookings: [],
   activeRental: { propertyId: 'rs-102', visitVerified: false, escrowReleased: false },
   disputes: [],
   reports: [],
@@ -119,7 +120,7 @@ const defaultState = {
 
 function loadState() {
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    const stored = JSON.parse(localStorage.getItem(stateKey()) || 'null');
     if (!stored) return clone(defaultState);
     return {
       ...defaultState,
@@ -137,7 +138,7 @@ function loadState() {
 }
 
 let state = loadState();
-const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+const persist = () => { try { localStorage.setItem(stateKey(), JSON.stringify(state)); } catch {} };
 const getProperty = (id) => properties.find((property) => property.id === id) || properties[0];
 const hasVerifiedStay = (propertyId) => state.bookings.some(b => b.propertyId === propertyId && b.movedIn === true);
 const userReviewed = (propertyId) => { const u = getUser(); return !!u && state.reviews.some(r => r.propertyId === propertyId && r.phone === u.phone); };
@@ -450,7 +451,7 @@ function dashProgress() {
 }
 
 function activeProperty() { return getProperty(state.activeRental.propertyId); }
-function activeBooking() { return state.bookings.find((booking) => booking.propertyId === state.activeRental.propertyId) || state.bookings[0]; }
+function activeBooking() { return state.bookings.find((booking) => booking.propertyId === state.activeRental.propertyId) || state.bookings[0] || null; }
 
 function analyzeScamMessage(text = '') {
   const t = (text || '').toLowerCase();
@@ -517,7 +518,7 @@ function build1930Packet(smsText) {
     `Transaction Amount: ${parsed.amount}`,
     `Payee VPA / Handle: ${parsed.vpa}`,
     `Transaction Date: ${parsed.date}`,
-    `Booking Reference: ${activeBooking()?.id || 'VIS-2048'}`,
+    `Booking Reference: ${activeBooking()?.id || 'N/A'}`,
     `Visit Verified: ${state.activeRental.visitVerified ? 'Yes (15m QR check logged)' : 'No (pre-visit hold)'}`,
     '',
     'Raw Alert / Message:',
@@ -600,8 +601,8 @@ function dashboardOverview() {
       <article class="panel"><div class="panel-heading"><h2>Payment timeline</h2><button data-action="dash-tab" data-tab="payments">Details ${icon('arrow')}</button></div>${paymentTimeline()}</article>
       <article class="panel"><div class="panel-heading"><h2>Recent activity</h2></div><div class="activity-list">
         <div class="activity-item"><span class="activity-dot">${icon('check')}</span><div><strong>Listing Shield screened</strong><small>${property.pHashCheck} · Risk ${property.risk}/100</small></div></div>
-        <div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking?.id || 'VIS-2048'})</strong><small>${formatDate(booking?.date || daysFromNowISO(2))} · ${booking?.time || '11:00 AM'}</small></div></div>
-        <div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m away)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
+            ${booking ? `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>Visit slot booked (${booking.id})</strong><small>${formatDate(booking.date || daysFromNowISO(2))} ? ${booking.time || '11:00 AM'}</small></div></div>` : `<div class="activity-item"><span class="activity-dot">${icon('calendar')}</span><div><strong>No visit booked yet</strong><small>Book a visit to start your protection trail.</small></div></div>`}
+<div class="activity-item"><span class="activity-dot" style="background:var(--indigo-soft);color:var(--indigo)">${icon(state.activeRental.visitVerified ? 'qr' : 'clock')}</span><div><strong>${state.activeRental.visitVerified ? 'Door QR verified (11.4m away)' : 'Waiting for door QR check'}</strong><small>${state.activeRental.visitVerified ? 'Location and timestamp logged' : 'Complete this at the property'}</small></div></div>
       </div></article>
     </div>`;
 }
@@ -633,13 +634,14 @@ function dashboardRentals() {
 
 function dashboardVisits() {
   const active = activeBooking();
-  return `<div class="dash-grid"><article class="panel"><div class="panel-heading"><h2>Upcoming visit</h2><span class="status-pill ${state.activeRental.visitVerified ? '' : 'violet'}">${state.activeRental.visitVerified ? 'Verified' : 'Scheduled'}</span></div>${visitCard(active)}<div class="booking-summary"><div><span>Booking ID</span><strong>${active?.id || 'VIS-2048'}</strong></div><div><span>Property</span><strong>${activeProperty().name}</strong></div><div><span>Proximity rule</span><strong>${state.activeRental.visitVerified ? '11.4m · within 15m limit' : 'Within 15m of door'}</strong></div><div><span>Visit token</span><strong>Rs 500 held (50/50 no-show split)</strong></div></div>${state.activeRental.visitVerified ? `<button class="btn btn-light btn-block" data-action="view-qr">${icon('qr')} Open gate pass</button>` : `<button class="btn btn-primary btn-block" data-action="verify-visit">${icon('qr')} Simulate door QR verification</button>`}</article><article class="panel qr-panel">${qrPanelContent()}</article></div>
-    <article class="panel"><div class="panel-heading"><h2>Visit history</h2><span class="status-pill violet">${state.bookings.length} ${state.bookings.length === 1 ? 'visit' : 'visits'}</span></div><table class="dash-table"><thead><tr><th>Property</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>${state.bookings.map((booking) => {
+  const upcoming = active ? `${visitCard(active)}<div class="booking-summary"><div><span>Booking ID</span><strong>${active.id}</strong></div><div><span>Status</span><strong>${state.activeRental.visitVerified ? 'Visit verified' : 'Token received (demo)'}</strong></div><div><span>Check-in code</span><strong>${activeProperty().id.toUpperCase()}-GATE</strong></div></div>` : `<div class="empty-state">${icon('calendar')}<h3>No upcoming visits</h3><p>Book a visit from a listing to see it here.</p><a class="btn btn-primary btn-sm" href="#listings">Find a stay</a></div>`;
+  return `<div class="dash-grid"><article class="panel"><div class="panel-heading"><h2>Upcoming visit</h2>${active ? `<span class="status-pill ${state.activeRental.visitVerified ? '' : 'violet'}">${state.activeRental.visitVerified ? 'Verified' : 'Scheduled'}</span>` : ''}</div>${upcoming}</article>
+    <article class="panel"><div class="panel-heading"><h2>Visit history</h2><span class="status-pill violet">${state.bookings.length} ${state.bookings.length === 1 ? 'visit' : 'visits'}</span></div>${state.bookings.length ? `<table class="dash-table"><thead><tr><th>Property</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>${state.bookings.map((booking) => {
       const prop = getProperty(booking.propertyId);
       const isCurrent = booking.propertyId === state.activeRental.propertyId;
       const isVerified = isCurrent ? state.activeRental.visitVerified : booking.status === 'Verified';
-      return `<tr><td><div class="table-property"><img src="${prop.image}" alt="" /><div><strong>${prop.name}</strong><small>${booking.id} · ${booking.time}</small></div></div></td><td>${formatDate(booking.date)}</td><td><span class="status-pill ${isVerified ? '' : 'amber'}">${isVerified ? 'Verified' : 'Scheduled'}</span></td><td>${isCurrent ? `<button class="btn btn-light btn-sm" data-action="view-qr">${icon('qr')} Gate pass</button>` : `<button class="btn btn-light btn-sm" data-action="select-booking" data-id="${booking.propertyId}">Inspect</button>`}</td></tr>`;
-    }).join('')}</tbody></table></article>`;
+      return `<tr><td><div class="table-property"><img src="${prop.image}" alt="" /><div><strong>${prop.name}</strong><small>${booking.id} ? ${booking.time}</small></div></div></td><td>${formatDate(booking.date)}</td><td><span class="status-pill ${isVerified ? '' : 'amber'}">${isVerified ? 'Verified' : 'Scheduled'}</span></td><td>${isCurrent ? `<button class="btn btn-light btn-sm" data-action="view-qr">${icon('qr')} Gate pass</button>` : `<button class="btn btn-light btn-sm" data-action="select-booking" data-id="${booking.propertyId}">Inspect</button>`}</td></tr>`;
+    }).join('')}</tbody></table>` : `<div class="empty-state">${icon('clock')}<h3>No visits yet</h3><p>Your visit history will appear here.</p></div>`}</article>`;
 }
 
 function qrPanelContent() {
@@ -963,7 +965,7 @@ document.addEventListener('click', (event) => {
   if (action === 'close-modal') { const ov = document.querySelector('.modal-overlay'); if (ov && ov.dataset.locked === '1') return; closeModal(); }
   if (action === 'continue-guest') { setGuest(); const ov=document.querySelector('.modal-overlay'); if(ov) ov.dataset.locked='0'; closeModal(); toast('Browsing as guest. Sign in when you want to book.'); }
   if (action === 'open-signin') { closeModal(); openSignIn(false); return; }
-  if (action === 'logout') { clearUser(); clearGuest(); state = clone(defaultState); persist(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
+  if (action === 'logout') { clearUser(); clearGuest(); state = loadState(); closeModal(); toast('Logged out.'); renderRoute(); openSignIn(false); }
   if (action === 'open-profile' && !getUser()) { openGuestProfile(); return; }
   const needsAuth = ['book-visit','open-profile','go-dashboard','view-qr','report-listing','new-dispute','verify-visit','release-escrow','confirm-release'].includes(action);
   if (needsAuth && !getUser()) { openSignIn(false); toast('Please sign in to continue.'); return; }
@@ -1047,7 +1049,7 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'download-pass') {
     const property = activeProperty();
-    downloadFile(`RentShield-${property.id}-gate-pass.txt`, `RENTSHIELD DEMO GATE PASS\n\nProperty: ${property.name}\nAddress: ${property.location}\nBooking: ${activeBooking()?.id || 'VIS-2048'}\nVisit: ${formatDate(activeBooking()?.date || daysFromNowISO(2))} at ${activeBooking()?.time || '11:00 AM'}\nStatus: ${state.activeRental.visitVerified ? 'Verified (11.4m proximity)' : 'Scheduled'}\n\nThis is a prototype document. No real verification or payment has occurred.\n`);
+    downloadFile(`RentShield-${property.id}-gate-pass.txt`, `RENTSHIELD DEMO GATE PASS\n\nProperty: ${property.name}\nAddress: ${property.location}\nBooking: ${activeBooking()?.id || 'N/A'}\nVisit: ${formatDate(activeBooking()?.date || daysFromNowISO(2))} at ${activeBooking()?.time || '11:00 AM'}\nStatus: ${state.activeRental.visitVerified ? 'Verified (11.4m proximity)' : 'Scheduled'}\n\nThis is a prototype document. No real verification or payment has occurred.\n`);
     toast('Demo gate pass downloaded.');
   }
   if (action === 'download-ledger') {
@@ -1149,9 +1151,9 @@ document.addEventListener('submit', (event) => {
     const phone = (document.getElementById('signPhone').value || '').trim();
     const college = (document.getElementById('signCollege').value || '').trim();
     if (!name || !/^[0-9]{10}$/.test(phone)) { toast('Enter a valid name and 10-digit number.'); return; }
-    const prev = getUser();
-    if (prev && prev.phone !== phone) { state = clone(defaultState); persist(); }
     saveUser({ name, phone, college });
+    state = loadState();
+    persist();
     const ov = document.querySelector('.modal-overlay'); if (ov) ov.dataset.locked = '0';
     closeModal();
     syncHeaderAvatar();
